@@ -24,7 +24,7 @@ namespace TheMaze.Logic
         public Pos StartPosition;
         public Pos EndPosition;
 
-        private int[,] grid;
+        public int[,] grid;
         private Random random;
 
         public Map(int width, int height, int floorWidth)
@@ -84,7 +84,7 @@ namespace TheMaze.Logic
                 && position.y >= 0 && position.y < Height;
         }
 
-        private bool IsWall(Pos position)
+        public bool IsWall(Pos position)
         {   // If the position is out of bounds it's ekvivalent to being a wall
             return (!IsInBound(position) || grid[position.x, position.y] == WALL);
         }
@@ -167,6 +167,7 @@ namespace TheMaze.Logic
                 new Pos(0, -1),     // Up
                 new Pos(0, 1),      // Down
             };
+
 
             // Fisher - Yates shuffle
             for (int i = DIRECTION_COUNT - 1; i > 0; i--)
