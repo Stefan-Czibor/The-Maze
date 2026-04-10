@@ -65,9 +65,10 @@
             // 
             // PBGameScreen
             // 
-            PBGameScreen.Location = new Point(97, 56);
+            PBGameScreen.Location = new Point(0, 0);
+            PBGameScreen.Margin = new Padding(0);
             PBGameScreen.Name = "PBGameScreen";
-            PBGameScreen.Size = new Size(1412, 830);
+            PBGameScreen.Size = new Size(996, 644);
             PBGameScreen.TabIndex = 4;
             PBGameScreen.TabStop = false;
             // 
@@ -85,13 +86,13 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1657, 946);
+            ClientSize = new Size(1020, 673);
             Controls.Add(BBack);
             Controls.Add(BExit);
             Controls.Add(BSettings);
             Controls.Add(BStart);
             Controls.Add(PBGameScreen);
-            MinimumSize = new Size(250, 250);
+            MinimumSize = new Size(400, 400);
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)PBGameScreen).EndInit();

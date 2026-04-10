@@ -7,7 +7,7 @@ namespace TheMaze
     {
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
-        Map maze = new Map(25, 25, 2);
+        Map maze = new Map(30, 50, 2);
 
         Bitmap canvas;
         Graphics graphics;
@@ -15,18 +15,32 @@ namespace TheMaze
 
         private float widthToHeightRatio;
         private Size previousSize;
+        private FormWindowState previousWindowState;
+
+        private const int BUTTON_WIDTH_RATIO = 3;
+        private const int BUTTON_HEIGHT_RATIO = 8;
+        private const int FONT_WIDTH_RATIO = 80;
 
         public Form1()
         {
             InitializeComponent();
             InitializeWindowSize();
             SetState(STATE.MENU);
-            InitializeGameScreen();
+            InitializeCanvas();
+            InitializeGameDisplay();
+            InitializeMenuButtons();
 
             widthToHeightRatio = (float)this.ClientSize.Width / this.ClientSize.Height;
             previousSize = this.ClientSize;
             this.DoubleBuffered = true;
-            PBGameScreen.SizeMode = PictureBoxSizeMode.AutoSize;
+            previousWindowState = this.WindowState;
+        }
+
+        private void InitializeGameDisplay()
+        {
+            PBGameScreen.SizeMode = PictureBoxSizeMode.Normal;
+            PBGameScreen.Dock = DockStyle.Fill;
+            PBGameScreen.BackColor = Color.Black;
         }
 
         private void InitializeWindowSize()
@@ -39,13 +53,34 @@ namespace TheMaze
             this.WindowState = FormWindowState.Normal;
         }
 
-        private void InitializeGameScreen()
+        private void InitializeCanvas()
         {
-            Render.TILE_SIZE = this.ClientSize.Width / Render.TILE_TO_SCREEN_RATIO;
-            canvas = new Bitmap(maze.Width * Render.TILE_SIZE, maze.Height * Render.TILE_SIZE);
+            Render.TILE_SIZE = Math.Min(this.ClientSize.Width / maze.Width, this.ClientSize.Height / maze.Height);
+            canvas = new Bitmap(this.ClientSize.Width, this.ClientSize.Height);
             graphics = Graphics.FromImage(canvas);
             PBGameScreen.Image = canvas;
-            render = new Render(maze, graphics, this.ClientSize.Width);
+            render = new Render(maze, graphics);
+        }
+
+        private void InitializeMenuButtons()
+        {
+            Button[] buttons = { BStart, BSettings, BExit };
+            int buttonCount = buttons.Length;
+
+            int buttonWidth = this.ClientSize.Width / BUTTON_WIDTH_RATIO;
+            int buttonHeight = this.ClientSize.Height / BUTTON_HEIGHT_RATIO;
+            int centerX = (this.ClientSize.Width - buttonWidth) / 2;
+            int fontSize = this.ClientSize.Width / FONT_WIDTH_RATIO;
+            int indentBetweenButtons = (this.ClientSize.Height - (buttonCount * 2) * buttonHeight) / (buttonCount * 2);
+
+            for (int i = 0; i < buttonCount; i++)
+            {
+                buttons[i].Width = buttonWidth;
+                buttons[i].Height = buttonHeight;
+                buttons[i].Left = centerX;
+                buttons[i].Top = this.ClientSize.Height / (buttonCount + 1) + i * (buttonHeight + indentBetweenButtons);
+                buttons[i].Font = new Font("Comic Sans MS", fontSize);
+            }
         }
 
         private void SetState(STATE newState)
@@ -83,7 +118,7 @@ namespace TheMaze
             PBGameScreen.Refresh();
         }
 
-        private void HandleResizeInput()
+        private void HandleResizingWithMouse()
         {   
             // The resizement is horizontal
             if (this.ClientSize.Width != previousSize.Width)
@@ -102,16 +137,37 @@ namespace TheMaze
             previousSize = this.ClientSize;
         }
 
-        protected override void OnResizeEnd(EventArgs e)
+        private void HandleResize()
         {
-            base.OnResize(e);
-            HandleResizeInput();
+            if (ClientSize.Width == 0 || ClientSize.Height == 0)
+                return;
+
+            HandleResizingWithMouse();
+            InitializeMenuButtons();
 
             if (render != null)
             {
-                InitializeGameScreen();
+                InitializeCanvas();
                 render.DrawScreen();
                 PBGameScreen.Refresh();
+            }
+        }
+
+        // Used at resizement by cursor
+        protected override void OnResizeEnd(EventArgs e)
+        {
+            base.OnResizeEnd(e);
+            HandleResize();
+        }
+
+        // Used at resizement to full screen
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            if (this.WindowState != previousWindowState)
+            {
+                previousWindowState = this.WindowState;
+                HandleResize();
             }
         }
     }

@@ -10,29 +10,34 @@ namespace TheMaze.GUI
     {
         Dictionary<int, Brush> tileTypes = new Dictionary<int, Brush>();
         public static int TILE_SIZE;
-        public const int TILE_TO_SCREEN_RATIO = 30;
 
         private Map maze;
         private Graphics graphics;
         
-        public Render(Map maze, Graphics graphics, int windowWidth)
+        public Render(Map maze, Graphics graphics)
         {
             this.maze = maze;
             this.graphics = graphics;
-            TILE_SIZE = windowWidth / TILE_TO_SCREEN_RATIO;
             InitializeBrushes();
         }
 
         public void DrawScreen()
         {
+            int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width *  TILE_SIZE)) / 2;
+            int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
+
             for (int i = 0; i < maze.Width; i++)
             {
                 for (int j = 0; j < maze.Height; j++)
                 {
+                    Brush brush;
+
                     if (maze.IsWall(new Pos(i, j)))
-                        graphics.FillRectangle(tileTypes[Map.WALL], i * TILE_SIZE, j * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                        brush = tileTypes[Map.WALL];
                     else
-                        graphics.FillRectangle(tileTypes[Map.FLOOR], i * TILE_SIZE, j * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                        brush = tileTypes[Map.FLOOR];
+
+                    graphics.FillRectangle(brush, offsetX + (i * TILE_SIZE), offsetY + (j * TILE_SIZE), TILE_SIZE, TILE_SIZE);
                 }
             }
         }
