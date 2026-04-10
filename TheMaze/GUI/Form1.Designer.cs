@@ -28,19 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            BStart = new Button();
             BSettings = new Button();
             BExit = new Button();
+            BBack = new Button();
+            PBGameScreen = new PictureBox();
+            BStart = new Button();
+            ((System.ComponentModel.ISupportInitialize)PBGameScreen).BeginInit();
             SuspendLayout();
-            // 
-            // BStart
-            // 
-            BStart.Location = new Point(313, 104);
-            BStart.Name = "BStart";
-            BStart.Size = new Size(302, 85);
-            BStart.TabIndex = 0;
-            BStart.Text = "Start";
-            BStart.UseVisualStyleBackColor = true;
             // 
             // BSettings
             // 
@@ -48,7 +42,7 @@
             BSettings.Name = "BSettings";
             BSettings.Size = new Size(300, 86);
             BSettings.TabIndex = 1;
-            BSettings.Text = "Settings";
+            BSettings.Text = "SETTINGS";
             BSettings.UseVisualStyleBackColor = true;
             // 
             // BExit
@@ -57,26 +51,58 @@
             BExit.Name = "BExit";
             BExit.Size = new Size(297, 126);
             BExit.TabIndex = 2;
-            BExit.Text = "Exit to desktop";
+            BExit.Text = "EXIT TO DESKTOP";
             BExit.UseVisualStyleBackColor = true;
+            // 
+            // BBack
+            // 
+            BBack.Location = new Point(704, 480);
+            BBack.Name = "BBack";
+            BBack.Size = new Size(251, 75);
+            BBack.TabIndex = 3;
+            BBack.Text = "GO BACK";
+            BBack.UseVisualStyleBackColor = true;
+            // 
+            // PBGameScreen
+            // 
+            PBGameScreen.Location = new Point(97, 56);
+            PBGameScreen.Name = "PBGameScreen";
+            PBGameScreen.Size = new Size(1412, 830);
+            PBGameScreen.TabIndex = 4;
+            PBGameScreen.TabStop = false;
+            // 
+            // BStart
+            // 
+            BStart.Location = new Point(313, 104);
+            BStart.Name = "BStart";
+            BStart.Size = new Size(302, 85);
+            BStart.TabIndex = 0;
+            BStart.Text = "START";
+            BStart.UseVisualStyleBackColor = true;
+            BStart.Click += BStart_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(989, 578);
+            ClientSize = new Size(1657, 946);
+            Controls.Add(BBack);
             Controls.Add(BExit);
             Controls.Add(BSettings);
             Controls.Add(BStart);
+            Controls.Add(PBGameScreen);
+            MinimumSize = new Size(250, 250);
             Name = "Form1";
             Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)PBGameScreen).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-
-        private Button BStart;
         private Button BSettings;
         private Button BExit;
+        private Button BBack;
+        private PictureBox PBGameScreen;
+        private Button BStart;
     }
 }
