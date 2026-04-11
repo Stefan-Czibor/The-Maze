@@ -7,7 +7,7 @@ namespace TheMaze
     {
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
-        Map maze = new Map(30, 50, 2);
+        Map maze = new Map(50, 50, 2);
 
         Bitmap canvas;
         Graphics graphics;
@@ -21,6 +21,8 @@ namespace TheMaze
         private const int BUTTON_HEIGHT_RATIO = 8;
         private const int FONT_WIDTH_RATIO = 80;
 
+        Player player;
+
         public Form1()
         {
             InitializeComponent();
@@ -30,6 +32,7 @@ namespace TheMaze
             InitializeGameDisplay();
             InitializeMenuButtons();
 
+            this.KeyPreview = true;
             widthToHeightRatio = (float)this.ClientSize.Width / this.ClientSize.Height;
             previousSize = this.ClientSize;
             this.DoubleBuffered = true;
@@ -114,7 +117,9 @@ namespace TheMaze
         private void BStart_Click(object sender, EventArgs e)
         {
             SetState(STATE.GAME);
+            player = new Player(maze);
             render.DrawScreen();
+            render.DrawPlayer(player);
             PBGameScreen.Refresh();
         }
 
@@ -169,6 +174,27 @@ namespace TheMaze
                 previousWindowState = this.WindowState;
                 HandleResize();
             }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (state != STATE.GAME)
+                return;
+
+            if (e.KeyCode == Keys.W || e.KeyCode == Keys.Up)
+                player.MoveUp();
+            if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down)
+                player.MoveDown();
+            if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left)
+                player.MoveLeft();
+            if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right)
+                player.MoveRight();
+
+            render.DrawScreen();
+            render.DrawPlayer(player);
+            PBGameScreen.Refresh();
+
         }
     }
 }
