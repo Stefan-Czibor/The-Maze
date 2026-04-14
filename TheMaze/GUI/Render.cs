@@ -32,10 +32,12 @@ namespace TheMaze.GUI
                 {
                     Brush brush;
 
-                    if (maze.IsWall(i, j))
-                        brush = tileTypes[Map.WALL];
-                    else
+                    if (maze.grid[i, j] == Map.FLOOR)
                         brush = tileTypes[Map.FLOOR];
+                    else if (maze.grid[i, j] == Map.END_POSITION)
+                        brush = tileTypes[Map.END_POSITION];
+                    else
+                        brush = tileTypes[Map.WALL];
 
                     graphics.FillRectangle(brush, offsetX + (i * TILE_SIZE), offsetY + (j * TILE_SIZE), TILE_SIZE, TILE_SIZE);
                 }
@@ -46,6 +48,7 @@ namespace TheMaze.GUI
         {
             tileTypes.Add(Map.WALL, new SolidBrush(Color.Beige));
             tileTypes.Add(Map.FLOOR, new SolidBrush(Color.Chocolate));
+            tileTypes.Add(Map.END_POSITION, new SolidBrush(Color.GreenYellow));
         }
 
         public void DrawPlayer(Player player)

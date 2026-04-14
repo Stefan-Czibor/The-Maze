@@ -9,6 +9,7 @@ namespace TheMaze.Logic
         // ==== Constants ====
         public const int WALL = 0;
         public const int FLOOR = 1;
+        public const int END_POSITION = 2;
 
         private const int DIRECTION_COUNT = 4;
 
@@ -46,6 +47,7 @@ namespace TheMaze.Logic
             SetupMazeSizes(width, height);
             grid = new int[Width, Height];
             GenerateMaze(new Pos(START_X, START_Y));
+            grid[EndPosition.x, EndPosition.y] = END_POSITION;
             SetupStartAndEnd(width, height);
         }
 
