@@ -30,7 +30,7 @@ namespace TheMaze.Logic
         private int maxStepsFromStart;
         private Pos furthestPointFromStart;
 
-        private readonly Pos[] directions =
+        private Pos[] directions =
             {
                 new Pos(-1, 0),     // Left
                 new Pos(1, 0),      // Right
