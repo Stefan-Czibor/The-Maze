@@ -7,7 +7,7 @@ namespace TheMaze
     {
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
-        Map maze = new Map(50, 50, 2);
+        Map maze = new Map(50, 50, 4);
 
         Bitmap canvas;
         Graphics graphics;
@@ -184,11 +184,11 @@ namespace TheMaze
 
             if (e.KeyCode == Keys.W || e.KeyCode == Keys.Up)
                 player.MoveUp();
-            if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down)
+            else if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down)
                 player.MoveDown();
-            if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left)
+            else if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left)
                 player.MoveLeft();
-            if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right)
+            else if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right)
                 player.MoveRight();
 
             render.DrawScreen();

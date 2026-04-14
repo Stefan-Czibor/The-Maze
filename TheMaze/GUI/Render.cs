@@ -55,7 +55,7 @@ namespace TheMaze.GUI
 
             graphics.FillRectangle(Brushes.MistyRose, 
                 offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE, 
-                (int)(TILE_SIZE * 0.5), (int)(TILE_SIZE * 0.5));
+                (int)(TILE_SIZE), (int)(TILE_SIZE));
         }
     }
 }
