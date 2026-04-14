@@ -29,6 +29,14 @@ namespace TheMaze.Logic
         private int maxStepsFromStart;
         private Pos furthestPointFromStart;
 
+        private readonly Pos[] directions =
+            {
+                new Pos(-1, 0),     // Left
+                new Pos(1, 0),      // Right
+                new Pos(0, -1),     // Up
+                new Pos(0, 1),      // Down
+            };
+
         public Map(int width, int height, int floorWidth)
         {
             FloorWidth = floorWidth;
@@ -149,7 +157,7 @@ namespace TheMaze.Logic
             // If we stand in this position it has to be a floor
             DrillWall(position.x, position.y);
 
-            List<Pos> directions = ShuffledDirection();
+            ShuffleDirections();
             foreach (Pos dir in directions)
             {   // *JumpSize ... how far are we searching for the new position to be drilled out
                 int newX = position.x + dir.x * JumpSize;
@@ -172,17 +180,9 @@ namespace TheMaze.Logic
             // when we checked all 4 directions.
         }     
 
-        private List<Pos> ShuffledDirection()
+        private void ShuffleDirections()
         {
-            List<Pos> directions = new List<Pos>
-            {
-                new Pos(-1, 0),     // Left
-                new Pos(1, 0),      // Right
-                new Pos(0, -1),     // Up
-                new Pos(0, 1),      // Down
-            };
-
-            // Fisher - Yates shuffle
+            // Fisher - Yates shuffle, in place
             for (int i = DIRECTION_COUNT - 1; i > 0; i--)
             {
                 int newIndex = random.Next(i + 1);
@@ -190,7 +190,6 @@ namespace TheMaze.Logic
                 directions[i] = directions[newIndex];
                 directions[newIndex] = temp;
             }
-            return directions;
         }
     }
 }
