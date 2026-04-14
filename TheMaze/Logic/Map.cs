@@ -47,7 +47,7 @@ namespace TheMaze.Logic
             SetupMazeSizes(width, height);
             grid = new int[Width, Height];
             GenerateMaze(new Pos(START_X, START_Y));
-            grid[EndPosition.x, EndPosition.y] = END_POSITION;
+            ExpandEndPosition(EndPosition);
             SetupStartAndEnd(width, height);
         }
 
@@ -70,6 +70,23 @@ namespace TheMaze.Logic
             Console.WriteLine();
             Console.WriteLine("=================================");
             Console.WriteLine();
+        }
+        
+        private void ExpandEndPosition(Pos endPosition)
+        {
+            for (int i = 0; i < FloorWidth; i++)
+            {
+                for (int j = 0; j < FloorWidth; j++)
+                {
+                    int newX = endPosition.x + i;
+                    int newY = endPosition.y + j;
+
+                    if (IsWall(newX, newY))
+                        continue;
+
+                    grid[newX, newY] = END_POSITION;
+                }
+            }
         }
 
         private int EnsureProperMapSize(int size)
