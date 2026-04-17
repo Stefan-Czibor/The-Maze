@@ -56,7 +56,8 @@ namespace TheMaze.GUI
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
-            graphics.FillRectangle(Brushes.MistyRose, 
+            graphics.FillRectangle(Brushes.CornflowerBlue
+                , 
                 offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE, 
                 (int)(TILE_SIZE), (int)(TILE_SIZE));
         }
