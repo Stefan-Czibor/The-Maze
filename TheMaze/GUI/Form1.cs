@@ -7,7 +7,7 @@ namespace TheMaze
     {
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
-        Map maze = new Map(50, 50, 4);
+        Map maze = new Map(50, 49, 4, 2);
 
         Bitmap canvas;
         Graphics graphics;

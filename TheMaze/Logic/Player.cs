@@ -21,6 +21,24 @@ namespace TheMaze.Logic
             CurrentHealth = MAX_HP;
         }
 
+        public void TakeDamage(int damage)
+        {
+            CurrentHealth -= damage;
+            if (CurrentHealth <= 0)
+                Die();
+
+        }
+        private void Die()
+        {
+            // Kesobb foglalkozok vele
+        }
+
+        public bool FoundExit(Map map)
+        {
+            return map.EndPosition.x <= Position.x && Position.x < (map.EndPosition.x + map.FloorWidth) &&
+                map.EndPosition.y <= Position.y && Position.y < (map.EndPosition.y + map.FloorWidth);
+        }
+
         public void Move(int dx, int dy)
         {
             int newX = Position.x + dx * SPEED;

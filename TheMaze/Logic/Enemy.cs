@@ -15,29 +15,46 @@ namespace TheMaze.Logic
 
         private int[] dx = { -1, -1, -1, 0, 0, 1, 1, 1 };
         private int[] dy = { -1, 0, 1, -1, 1, -1, 0, 1 };
+        private int moveCounter;
 
         public Pos Position;
         public int CurrentHealth;
         public int Speed;
         public int Damage;
         public int SightRadius;
+        public int AttackRadius;
 
-        public Enemy(Map map)
+        public Enemy(Map map, int speed, int damage, int sightRadius, int attackRadius)
         {
             this.map = map;
+
             CurrentHealth = MAX_HP;
+            moveCounter = 0;
+            Speed = speed;
+            Damage = damage;
+            SightRadius = sightRadius;
+            AttackRadius = attackRadius;
+
             random = new Random();
         }
         
-        public bool CanSeePlayer(Player player)
+        public bool IsInRadius(Player player, int radius)
         {
-            return Math.Abs(player.Position.x - Position.x) <= SightRadius &&
-                Math.Abs(player.Position.y - Position.y) <= SightRadius;
+            return Math.Abs(player.Position.x - Position.x) <= radius &&
+                Math.Abs(player.Position.y - Position.y) <= radius;
         }
 
         public void DecideAction(Player player)
         {
-            if (CanSeePlayer(player))
+            moveCounter++;
+            // Didn't built up enough speed yet to actually move
+            if (moveCounter < Speed)
+                return;
+
+            // Enough frames have passed to finally move
+            moveCounter = 0;
+
+            if (IsInRadius(player, SightRadius))
                 Chase();
             else
                 WanderAround();
@@ -46,7 +63,6 @@ namespace TheMaze.Logic
         public void Chase()
         {
             
-
         }
 
         public virtual void Move(Pos newPosition)
@@ -78,7 +94,7 @@ namespace TheMaze.Logic
                 Die();
         }
 
-        public abstract void Attack();
+        public abstract void Attack(Player player);
 
     }
 }

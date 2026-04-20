@@ -20,6 +20,7 @@ namespace TheMaze.Logic
         public int Width;
         public int Height;
         public int FloorWidth;
+        public int WallWidth;
         public int JumpSize;
         public Pos StartPosition;
         public Pos EndPosition;
@@ -38,10 +39,11 @@ namespace TheMaze.Logic
                 new Pos(0, 1),      // Down
             };
 
-        public Map(int width, int height, int floorWidth)
+        public Map(int width, int height, int floorWidth, int wallWidth)
         {
             FloorWidth = floorWidth;
-            JumpSize = FloorWidth + 1;
+            WallWidth = wallWidth;
+            JumpSize = FloorWidth + WallWidth;
             random = new Random();
 
             SetupMazeSizes(width, height);
@@ -158,16 +160,18 @@ namespace TheMaze.Logic
             // The movement was horizontal
             if (direction.x != 0)
             {
-                int wallX = (direction.x > 0) ? position.x + FloorWidth : position.x - 1;
+                int wallX = (direction.x > 0) ? position.x + FloorWidth : position.x - WallWidth;
                 for (int y = 0; y < FloorWidth; y++)
-                    grid[wallX, position.y + y] = FLOOR;
+                    for (int i = 0; i < WallWidth; i++)
+                        grid[wallX + i, position.y + y] = FLOOR;
             }
             // The movement was vertical
             else
             {
-                int wallY = (direction.y > 0) ? position.y + FloorWidth : position.y - 1;
+                int wallY = (direction.y > 0) ? position.y + FloorWidth : position.y - WallWidth;
                 for (int x = 0; x < FloorWidth; x++)
-                    grid[position.x + x, wallY] = FLOOR;
+                    for (int i = 0; i < WallWidth; i++)
+                        grid[position.x + x, wallY + i] = FLOOR;
             }
         }
 
