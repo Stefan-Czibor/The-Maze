@@ -6,11 +6,11 @@ namespace TheMaze.Logic
 {
     internal class Game
     {
-        private const int ENEMY_RATIO = 30;
+        private const int ENEMY_RATIO = 100;
 
         Map maze;
         public Player player;
-        List<Knight> knights;
+        public List<Knight> knights;
         Random random;
 
         public Game(Map maze)

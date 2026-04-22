@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Runtime;
 using System.Text;
 using TheMaze.Logic;
@@ -59,7 +60,19 @@ namespace TheMaze.GUI
             graphics.FillRectangle(Brushes.CornflowerBlue
                 , 
                 offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE, 
-                (int)(TILE_SIZE), (int)(TILE_SIZE));
+                TILE_SIZE, TILE_SIZE);
+        }
+
+        public void DrawKnights(List<Knight> knights)
+        {
+            int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
+            int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
+
+            foreach(Knight knight in knights)
+            graphics.FillRectangle(Brushes.OrangeRed
+                ,
+                offsetX + knight.Position.x * TILE_SIZE, offsetY + knight.Position.y * TILE_SIZE,
+                TILE_SIZE, TILE_SIZE);
         }
     }
 }

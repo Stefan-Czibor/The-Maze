@@ -120,7 +120,13 @@ namespace TheMaze
             SetState(STATE.GAME);
             game = new Game(maze);
             player = game.player;
+            DrawGame();
+        }
+
+        private void DrawGame()
+        {
             render.DrawScreen();
+            render.DrawKnights(game.knights);
             render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
         }
@@ -186,10 +192,7 @@ namespace TheMaze
 
             game.HandleKeyPress(e.KeyCode);
 
-            render.DrawScreen();
-            render.DrawPlayer(game.player);
-            PBGameScreen.Refresh();
-
+            DrawGame();
         }
     }
 }
