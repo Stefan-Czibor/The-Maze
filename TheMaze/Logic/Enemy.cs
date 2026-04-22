@@ -56,7 +56,7 @@ namespace TheMaze.Logic
             moveCounter = 0;
 
             if (IsInRadius(player, SightRadius))
-                Chase();
+                Chase(player);
             else
                 WanderAround();
         }
