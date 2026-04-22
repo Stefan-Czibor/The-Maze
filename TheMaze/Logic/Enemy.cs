@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Security.Cryptography.Xml;
 using System.Text;
 
@@ -60,9 +61,14 @@ namespace TheMaze.Logic
                 WanderAround();
         }
 
-        public void Chase()
+        public void Chase(Player player)
         {
-            
+            if (IsInRadius(player, AttackRadius))
+            {
+                Attack(player);
+                return;
+            }
+            // Add the chasing via Dijkstra's algorithm
         }
 
         public virtual void Move(Pos newPosition)

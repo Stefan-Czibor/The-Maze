@@ -14,9 +14,6 @@ namespace TheMaze.Logic
 
         public override void Attack(Player player)
         {
-            if (!IsInRadius(player, KNIGHT_ATTACK_RADIUS))
-                return;
-
             player.TakeDamage(KNIGHT_DAMAGE);
         }
     }

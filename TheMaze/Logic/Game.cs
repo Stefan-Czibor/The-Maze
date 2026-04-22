@@ -6,7 +6,7 @@ namespace TheMaze.Logic
 {
     internal class Game
     {
-        private const int ENEMY_RATIO = 100;
+        private const int ENEMY_RATIO = 200;
 
         Map maze;
         public Player player;
@@ -45,6 +45,14 @@ namespace TheMaze.Logic
             }
 
             enemy.Position = new Pos(x, y);
+        }
+
+        public void Update()
+        {
+            foreach (Knight enemy in knights)
+            {
+                enemy.DecideAction(player);
+            }
         }
 
         public void HandleKeyPress(Keys key)
