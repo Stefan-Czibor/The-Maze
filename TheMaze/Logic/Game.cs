@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace TheMaze.Logic
+{
+    internal class Game
+    {
+        private const int ENEMY_RATIO = 30;
+
+        Map maze;
+        public Player player;
+        List<Knight> knights;
+        Random random;
+
+        public Game(Map maze)
+        {
+            this.maze = maze;
+            player = new Player(maze);
+            random = new Random();
+            knights = new List<Knight>();
+            SpawnEnemies();
+        }
+
+        void SpawnEnemies()
+        {
+            int knightCount = maze.Width * maze.Height / ENEMY_RATIO;
+            for (int i = 0; i < knightCount; i++)
+            {
+                Knight enemy = new Knight(maze);
+                PlaceEnemy(enemy);
+                knights.Add(enemy);
+            }
+        }
+
+        void PlaceEnemy(Enemy enemy)
+        {
+            int x = random.Next(maze.Width);
+            int y = random.Next(maze.Height);
+
+            while (maze.IsWall(x, y))
+            {
+                x = random.Next(maze.Width);
+                y = random.Next(maze.Height);
+            }
+
+            enemy.Position = new Pos(x, y);
+        }
+
+        public void HandleKeyPress(Keys key)
+        {
+            if (key == Keys.W || key == Keys.Up)
+                player.MoveUp();
+            else if (key == Keys.S || key == Keys.Down)
+                player.MoveDown();
+            else if (key == Keys.A || key == Keys.Left)
+                player.MoveLeft();
+            else if (key == Keys.D || key == Keys.Right)
+                player.MoveRight();
+        }
+    }
+}

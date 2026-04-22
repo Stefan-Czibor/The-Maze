@@ -8,10 +8,13 @@ namespace TheMaze
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
         Map maze = new Map(50, 49, 4, 2);
+        Player player;
 
         Bitmap canvas;
         Graphics graphics;
         Render render;
+
+        Game game;
 
         private float widthToHeightRatio;
         private Size previousSize;
@@ -20,8 +23,6 @@ namespace TheMaze
         private const int BUTTON_WIDTH_RATIO = 3;
         private const int BUTTON_HEIGHT_RATIO = 8;
         private const int FONT_WIDTH_RATIO = 80;
-
-        Player player;
 
         public Form1()
         {
@@ -117,9 +118,10 @@ namespace TheMaze
         private void BStart_Click(object sender, EventArgs e)
         {
             SetState(STATE.GAME);
-            player = new Player(maze);
+            game = new Game(maze);
+            player = game.player;
             render.DrawScreen();
-            render.DrawPlayer(player);
+            render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
         }
 
@@ -182,17 +184,10 @@ namespace TheMaze
             if (state != STATE.GAME)
                 return;
 
-            if (e.KeyCode == Keys.W || e.KeyCode == Keys.Up)
-                player.MoveUp();
-            else if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down)
-                player.MoveDown();
-            else if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left)
-                player.MoveLeft();
-            else if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right)
-                player.MoveRight();
+            game.HandleKeyPress(e.KeyCode);
 
             render.DrawScreen();
-            render.DrawPlayer(player);
+            render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
 
         }
