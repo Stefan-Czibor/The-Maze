@@ -50,7 +50,7 @@ namespace TheMaze.Logic
             grid = new int[Width, Height];
             GenerateMaze(new Pos(START_X, START_Y));
             ExpandEndPosition(EndPosition);
-            SetupStartAndEnd(width, height);
+            SetupStartAndEnd();
         }
 
         // Only for testing
@@ -102,7 +102,7 @@ namespace TheMaze.Logic
             Height = EnsureProperMapSize(height);
         }
 
-        private void SetupStartAndEnd(int width, int height)
+        private void SetupStartAndEnd()
         {
             StartPosition = new Pos(START_X, START_Y);
             maxStepsFromStart = 0;

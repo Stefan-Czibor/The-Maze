@@ -8,13 +8,14 @@ namespace TheMaze
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
         Map maze = new Map(50, 49, 4, 2);
-        Player player;
 
         Bitmap canvas;
         Graphics graphics;
         Render render;
 
         Game game;
+        System.Windows.Forms.Timer timer;
+        private const int FPS = 30;
 
         private float widthToHeightRatio;
         private Size previousSize;
@@ -32,6 +33,7 @@ namespace TheMaze
             InitializeCanvas();
             InitializeGameDisplay();
             InitializeMenuButtons();
+            InitializeGame();
 
             this.KeyPreview = true;
             widthToHeightRatio = (float)this.ClientSize.Width / this.ClientSize.Height;
@@ -87,6 +89,13 @@ namespace TheMaze
             }
         }
 
+        private void InitializeGame()
+        {
+            timer = new System.Windows.Forms.Timer();
+            timer.Interval = FPS;
+            timer.Tick += GameLoop;
+        }
+
         private void SetState(STATE newState)
         {
             switch (newState)
@@ -119,8 +128,7 @@ namespace TheMaze
         {
             SetState(STATE.GAME);
             game = new Game(maze);
-            player = game.player;
-            DrawGame();
+            timer.Start();
         }
 
         private void DrawGame()
@@ -129,6 +137,12 @@ namespace TheMaze
             render.DrawKnights(game.knights);
             render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
+        }
+
+        private void GameLoop(object sender, EventArgs e)
+        {
+            game.Update();
+            DrawGame();
         }
 
         private void HandleResizingWithMouse()
@@ -191,8 +205,6 @@ namespace TheMaze
                 return;
 
             game.HandleKeyPress(e.KeyCode);
-
-            DrawGame();
         }
     }
 }

@@ -9,13 +9,13 @@ namespace TheMaze.Logic
     internal abstract class Enemy
     {
         public const int MAX_HP = 100;
-        private const int DIRECTION_COUNT = 8;
+        public const int DIRECTION_COUNT = 4;
 
         private Map map;
         private Random random;
 
-        private int[] dx = { -1, -1, -1, 0, 0, 1, 1, 1 };
-        private int[] dy = { -1, 0, 1, -1, 1, -1, 0, 1 };
+        private int[] dx = { -1, 1, 0, 0 };
+        private int[] dy = { 0, 0, 1, -1 };
         private int moveCounter;
 
         public Pos Position;
@@ -68,7 +68,12 @@ namespace TheMaze.Logic
                 Attack(player);
                 return;
             }
-            // Add the chasing via Dijkstra's algorithm
+
+            Pos step = BFS(map, Position, player.Position);
+            if (step != null)
+                Move(step);
+            else
+                return;
         }
 
         public virtual void Move(Pos newPosition)
@@ -78,12 +83,10 @@ namespace TheMaze.Logic
 
             Position = newPosition;
         }
-
         private void Die()
         {
 
         }
-
         public virtual void WanderAround()
         {
             int newDirectionIndex = random.Next(DIRECTION_COUNT);
@@ -92,12 +95,63 @@ namespace TheMaze.Logic
             var newPosition = new Pos(newX, newY);
             Move(newPosition);
         }
-
         public virtual void TakeDamage(int damage)
         {
             CurrentHealth -= damage;
             if (CurrentHealth <= 0)
                 Die();
+        }
+
+        private static Pos BacktrackFirstStep(Pos[,] predecessor, Pos start, Pos end)
+        {
+            Pos current = end;
+            Pos previous = end;
+
+            while (!Pos.IsTheSame(start, current))
+            {
+                previous = current;
+                current = predecessor[current.x, current.y];
+            }
+
+            return previous;
+        }
+        private static Pos BFS(Map map, Pos start, Pos end)
+        {
+            int[] dx = { 1, -1, 0, 0 };
+            int[] dy = { 0, 0, -1, 1 };
+
+            bool[,] visited = new bool[map.Width, map.Height];
+            Pos[,] predecessor = new Pos[map.Width, map.Height];
+
+            Queue<Pos> queue = new Queue<Pos>();
+            queue.Enqueue(start);
+            visited[start.x, start.y] = true;
+
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+
+                if (Pos.IsTheSame(current, end))
+                    return BacktrackFirstStep(predecessor, start, end);
+
+                for (int i = 0; i < Enemy.DIRECTION_COUNT; i++)
+                {
+                    int newX = current.x + dx[i];
+                    int newY = current.y + dy[i];
+                    Pos newPos = new Pos(newX, newY);
+
+                    if (map.IsWall(newX, newY))
+                        continue;
+
+                    if (visited[newX, newY])
+                        continue;
+
+                    queue.Enqueue(newPos);
+                    visited[newX, newY] = true;
+                    predecessor[newX, newY] = current;
+                }
+            }
+            return null;
         }
 
         public abstract void Attack(Player player);

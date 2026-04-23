@@ -69,7 +69,7 @@ namespace TheMaze.GUI
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
             foreach(Knight knight in knights)
-            graphics.FillRectangle(Brushes.OrangeRed
+            graphics.FillRectangle(Brushes.HotPink
                 ,
                 offsetX + knight.Position.x * TILE_SIZE, offsetY + knight.Position.y * TILE_SIZE,
                 TILE_SIZE, TILE_SIZE);
