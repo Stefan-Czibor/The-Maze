@@ -10,7 +10,7 @@ namespace TheMaze.Logic
 
         Map maze;
         public Player player;
-        public List<Knight> knights;
+        public List<Enemy> enemies;
         Random random;
 
         public Game(Map maze)
@@ -18,7 +18,7 @@ namespace TheMaze.Logic
             this.maze = maze;
             player = new Player(maze);
             random = new Random();
-            knights = new List<Knight>();
+            enemies = new List<Enemy>();
             SpawnEnemies();
         }
 
@@ -29,7 +29,7 @@ namespace TheMaze.Logic
             {
                 Knight enemy = new Knight(maze);
                 PlaceEnemy(enemy);
-                knights.Add(enemy);
+                enemies.Add(enemy);
             }
         }
 
@@ -49,9 +49,9 @@ namespace TheMaze.Logic
 
         public void Update()
         {
-            foreach (Knight enemy in knights)
+            foreach (Enemy enemy in enemies)
             {
-                enemy.DecideAction(player);
+                enemy.DecideAction(player, enemies);
             }
         }
 
@@ -68,3 +68,4 @@ namespace TheMaze.Logic
         }
     }
 }
+

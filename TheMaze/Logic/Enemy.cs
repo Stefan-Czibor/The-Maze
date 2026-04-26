@@ -38,14 +38,14 @@ namespace TheMaze.Logic
 
             random = new Random();
         }
-        
+
         public bool IsInRadius(Player player, int radius)
         {
             return Math.Abs(player.Position.x - Position.x) <= radius &&
                 Math.Abs(player.Position.y - Position.y) <= radius;
         }
 
-        public void DecideAction(Player player)
+        public void DecideAction(Player player, List<Enemy> enemies)
         {
             moveCounter++;
             // Didn't built up enough speed yet to actually move
@@ -56,12 +56,12 @@ namespace TheMaze.Logic
             moveCounter = 0;
 
             if (IsInRadius(player, SightRadius))
-                Chase(player);
+                Chase(player, enemies);
             else
-                WanderAround();
+                WanderAround(enemies);
         }
 
-        public void Chase(Player player)
+        public void Chase(Player player, List<Enemy> enemies)
         {
             if (IsInRadius(player, AttackRadius))
             {
@@ -71,15 +71,24 @@ namespace TheMaze.Logic
 
             Pos step = BFS(map, Position, player.Position);
             if (step != null)
-                Move(step);
+                Move(step, enemies);
             else
                 return;
         }
 
-        public virtual void Move(Pos newPosition)
+        public virtual void Move(Pos newPosition, List<Enemy> enemies)
         {
             if (map.IsWall(newPosition))
                 return;
+
+            foreach (Enemy enemy in enemies) 
+            {
+                if (this == enemy)
+                    continue;
+
+                if (Pos.IsTheSame(enemy.Position, newPosition))
+                    return;
+            }
 
             Position = newPosition;
         }
@@ -87,13 +96,13 @@ namespace TheMaze.Logic
         {
 
         }
-        public virtual void WanderAround()
+        public virtual void WanderAround(List<Enemy> enemies)
         {
             int newDirectionIndex = random.Next(DIRECTION_COUNT);
             int newX = Position.x + dx[newDirectionIndex];
             int newY = Position.y + dy[newDirectionIndex];
             var newPosition = new Pos(newX, newY);
-            Move(newPosition);
+            Move(newPosition, enemies);
         }
         public virtual void TakeDamage(int damage)
         {

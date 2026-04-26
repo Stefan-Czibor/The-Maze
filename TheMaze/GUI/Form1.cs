@@ -134,7 +134,7 @@ namespace TheMaze
         private void DrawGame()
         {
             render.DrawScreen();
-            render.DrawKnights(game.knights);
+            render.DrawEnemies(game.enemies);
             render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
         }
@@ -146,7 +146,7 @@ namespace TheMaze
         }
 
         private void HandleResizingWithMouse()
-        {   
+        {
             // The resizement is horizontal
             if (this.ClientSize.Width != previousSize.Width)
             {

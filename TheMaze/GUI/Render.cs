@@ -14,7 +14,7 @@ namespace TheMaze.GUI
 
         private Map maze;
         private Graphics graphics;
-        
+
         public Render(Map maze, Graphics graphics)
         {
             this.maze = maze;
@@ -24,7 +24,7 @@ namespace TheMaze.GUI
 
         public void DrawScreen()
         {
-            int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width *  TILE_SIZE)) / 2;
+            int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
             for (int i = 0; i < maze.Width; i++)
@@ -58,21 +58,22 @@ namespace TheMaze.GUI
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
             graphics.FillRectangle(Brushes.CornflowerBlue
-                , 
-                offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE, 
+                ,
+                offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE,
                 TILE_SIZE, TILE_SIZE);
         }
 
-        public void DrawKnights(List<Knight> knights)
+        public void DrawEnemies(List<Enemy> enemies)
         {
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
-            foreach(Knight knight in knights)
-            graphics.FillRectangle(Brushes.HotPink
-                ,
-                offsetX + knight.Position.x * TILE_SIZE, offsetY + knight.Position.y * TILE_SIZE,
-                TILE_SIZE, TILE_SIZE);
+            foreach (Enemy enemy in enemies)
+                graphics.FillRectangle(Brushes.HotPink
+                    ,
+                    offsetX + enemy.Position.x * TILE_SIZE, offsetY + enemy.Position.y * TILE_SIZE,
+                    TILE_SIZE, TILE_SIZE);
         }
     }
 }
+
