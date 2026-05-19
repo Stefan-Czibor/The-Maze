@@ -8,6 +8,8 @@ namespace TheMaze.Logic
     {
         private const int MAX_HP = 100;
         private const int SPEED = 1;
+        private const int ATTACK_DAMAGE = 40;
+        private const int ATTACK_RADIUS = 4;
 
         private Map map;
 
