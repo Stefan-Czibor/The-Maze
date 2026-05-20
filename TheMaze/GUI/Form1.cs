@@ -133,7 +133,7 @@ namespace TheMaze
 
         private void DrawGame()
         {
-            render.DrawScreen();
+            render.DrawScreen(game.player);
             render.DrawEnemies(game.enemies);
             render.DrawPlayer(game.player);
             PBGameScreen.Refresh();
@@ -175,7 +175,7 @@ namespace TheMaze
             if (render != null)
             {
                 InitializeCanvas();
-                render.DrawScreen();
+                render.DrawScreen(game.player);
                 PBGameScreen.Refresh();
             }
         }

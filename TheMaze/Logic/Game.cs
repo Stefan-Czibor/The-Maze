@@ -49,10 +49,14 @@ namespace TheMaze.Logic
 
         public void Update()
         {
+            player.Update();
+
             foreach (Enemy enemy in enemies)
             {
                 enemy.DecideAction(player, enemies);
             }
+            enemies.RemoveAll(e => !e.isAlive);
+
         }
 
         public void HandleKeyPress(Keys key)

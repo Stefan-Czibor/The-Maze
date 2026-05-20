@@ -22,7 +22,7 @@ namespace TheMaze.GUI
             InitializeBrushes();
         }
 
-        public void DrawScreen()
+        public void DrawScreen(Player player)
         {
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
@@ -34,7 +34,16 @@ namespace TheMaze.GUI
                     Brush brush;
 
                     if (maze.grid[i, j] == Map.FLOOR)
-                        brush = tileTypes[Map.FLOOR];
+                    {
+                        // Player is attacking and the floor is in the attack radius
+                        if (player.isAttacking &&
+                            (Math.Abs(i - player.Position.x) <= Player.ATTACK_RADIUS) &&
+                            (Math.Abs(j - player.Position.y) <= Player.ATTACK_RADIUS))
+                            brush = tileTypes[Map.ATTACK_FLOOR];
+                        // player isn't attacking or isn't in the radius
+                        else
+                            brush = tileTypes[Map.FLOOR];
+                    }
                     else if (maze.grid[i, j] == Map.END_POSITION)
                         brush = tileTypes[Map.END_POSITION];
                     else
@@ -50,6 +59,7 @@ namespace TheMaze.GUI
             tileTypes.Add(Map.WALL, new SolidBrush(Color.Beige));
             tileTypes.Add(Map.FLOOR, new SolidBrush(Color.Chocolate));
             tileTypes.Add(Map.END_POSITION, new SolidBrush(Color.GreenYellow));
+            tileTypes.Add(Map.ATTACK_FLOOR, new SolidBrush(Color.DarkGray));
         }
 
         public void DrawPlayer(Player player)

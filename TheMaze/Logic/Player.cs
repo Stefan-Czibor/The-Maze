@@ -8,13 +8,17 @@ namespace TheMaze.Logic
     {
         private const int MAX_HP = 100;
         private const int SPEED = 1;
-        private const int ATTACK_DAMAGE = 40;
-        private const int ATTACK_RADIUS = 4;
+        private const int ATTACK_DAMAGE = 35;
+        public const int ATTACK_RADIUS = 2;
+        private const int ATTACK_EFFECT_TIME = 5;
 
         private Map map;
 
         public Pos Position;
         public int CurrentHealth;
+
+        public bool isAttacking = false;
+        public int attackTimer;
 
         public Player(Map map)
         {
@@ -42,6 +46,18 @@ namespace TheMaze.Logic
                 if (enemy.IsInRadius(this, ATTACK_RADIUS))
                     enemy.TakeDamage(ATTACK_DAMAGE);
             }
+
+            isAttacking = true;
+            attackTimer = ATTACK_EFFECT_TIME;
+        }
+
+        public void Update()
+        {
+            if (isAttacking && attackTimer > 0)
+                attackTimer--;
+
+            if (attackTimer == 0)
+                isAttacking = false;
         }
 
         public bool FoundExit(Map map)

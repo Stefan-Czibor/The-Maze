@@ -25,6 +25,8 @@ namespace TheMaze.Logic
         public int SightRadius;
         public int AttackRadius;
 
+        public bool isAlive => CurrentHealth > 0;
+
         public Enemy(Map map, int speed, int damage, int sightRadius, int attackRadius)
         {
             this.map = map;

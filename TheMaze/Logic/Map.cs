@@ -9,7 +9,8 @@ namespace TheMaze.Logic
         // ==== Constants ====
         public const int WALL = 0;
         public const int FLOOR = 1;
-        public const int END_POSITION = 2;
+        public const int ATTACK_FLOOR = 2;
+        public const int END_POSITION = 3;
 
         private const int DIRECTION_COUNT = 4;
 
