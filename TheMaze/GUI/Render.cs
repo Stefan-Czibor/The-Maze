@@ -69,10 +69,24 @@ namespace TheMaze.GUI
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
             foreach (Enemy enemy in enemies)
-                graphics.FillRectangle(Brushes.HotPink
-                    ,
-                    offsetX + enemy.Position.x * TILE_SIZE, offsetY + enemy.Position.y * TILE_SIZE,
+            {
+                graphics.FillRectangle(Brushes.HotPink,
+                    offsetX + enemy.Position.x * TILE_SIZE, 
+                    offsetY + enemy.Position.y * TILE_SIZE,
                     TILE_SIZE, TILE_SIZE);
+
+                // Red is the empty health
+                graphics.FillRectangle(Brushes.Red,
+                    offsetX + enemy.Position.x * TILE_SIZE,
+                    offsetY + enemy.Position.y * TILE_SIZE - TILE_SIZE / 2,
+                    TILE_SIZE, TILE_SIZE / 4);
+
+                // On top of it render the actual health
+                graphics.FillRectangle(Brushes.LightSeaGreen,
+                    offsetX + enemy.Position.x * TILE_SIZE,
+                    offsetY + enemy.Position.y * TILE_SIZE - TILE_SIZE / 2,
+                    (int)(TILE_SIZE * ((float)enemy.CurrentHealth / Enemy.MAX_HP)), TILE_SIZE / 4);
+            }
         }
     }
 }

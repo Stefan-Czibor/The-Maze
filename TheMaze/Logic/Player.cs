@@ -35,6 +35,15 @@ namespace TheMaze.Logic
             // Kesobb foglalkozok vele
         }
 
+        public void Attack(List<Enemy> enemies)
+        {
+            foreach (Enemy enemy in enemies)
+            {
+                if (enemy.IsInRadius(this, ATTACK_RADIUS))
+                    enemy.TakeDamage(ATTACK_DAMAGE);
+            }
+        }
+
         public bool FoundExit(Map map)
         {
             return map.EndPosition.x <= Position.x && Position.x < (map.EndPosition.x + map.FloorWidth) &&

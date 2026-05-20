@@ -65,6 +65,8 @@ namespace TheMaze.Logic
                 player.MoveLeft();
             else if (key == Keys.D || key == Keys.Right)
                 player.MoveRight();
+            else if (key == Keys.Space)
+                player.Attack(enemies);
         }
     }
 }
