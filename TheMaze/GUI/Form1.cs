@@ -7,7 +7,7 @@ namespace TheMaze
     {
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
-        Map maze = new Map(50, 49, 4, 2);
+        Map maze;
 
         Bitmap canvas;
         Graphics graphics;
@@ -30,7 +30,6 @@ namespace TheMaze
             InitializeComponent();
             InitializeWindowSize();
             SetState(STATE.MENU);
-            InitializeCanvas();
             InitializeGameDisplay();
             InitializeMenuButtons();
             InitializeGame();
@@ -126,8 +125,11 @@ namespace TheMaze
 
         private void BStart_Click(object sender, EventArgs e)
         {
+            timer.Stop();
+            maze = new Map(50, 49, 4, 2);
             SetState(STATE.GAME);
             game = new Game(maze);
+            InitializeCanvas();
             timer.Start();
         }
 
@@ -180,7 +182,7 @@ namespace TheMaze
             HandleResizingWithMouse();
             InitializeMenuButtons();
 
-            if (render != null)
+            if (render != null && game != null)
             {
                 InitializeCanvas();
                 render.DrawScreen(game.player);
