@@ -214,6 +214,13 @@ namespace TheMaze
             if (state != STATE.GAME)
                 return;
 
+            if (e.KeyCode == Keys.Escape)
+            {
+                timer.Stop();
+                SetState(STATE.MENU);
+                return;
+            }
+
             game.HandleKeyPress(e.KeyCode);
         }
     }

@@ -65,6 +65,7 @@ namespace TheMaze.Logic
 
         public void HandleKeyPress(Keys key)
         {
+            // MOVEMENT
             if (key == Keys.W || key == Keys.Up)
                 player.MoveUp();
             else if (key == Keys.S || key == Keys.Down)
@@ -73,6 +74,8 @@ namespace TheMaze.Logic
                 player.MoveLeft();
             else if (key == Keys.D || key == Keys.Right)
                 player.MoveRight();
+
+            // ATTACK
             else if (key == Keys.Space)
                 player.Attack(enemies);
         }
