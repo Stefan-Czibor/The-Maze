@@ -13,6 +13,8 @@ namespace TheMaze.Logic
         public List<Enemy> enemies;
         Random random;
 
+        public bool IsWon = false;
+
         public Game(Map maze)
         {
             this.maze = maze;
@@ -57,6 +59,8 @@ namespace TheMaze.Logic
             }
             enemies.RemoveAll(e => !e.isAlive);
 
+            if (player.FoundExit(maze))
+                IsWon = true;
         }
 
         public void HandleKeyPress(Keys key)

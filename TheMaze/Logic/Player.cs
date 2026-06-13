@@ -6,7 +6,7 @@ namespace TheMaze.Logic
 {
     internal class Player
     {
-        private const int MAX_HP = 100;
+        public const int MAX_HP = 100;
         private const int SPEED = 1;
         private const int ATTACK_DAMAGE = 35;
         public const int ATTACK_RADIUS = 2;

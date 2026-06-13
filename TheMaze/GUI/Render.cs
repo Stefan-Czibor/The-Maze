@@ -79,7 +79,7 @@ namespace TheMaze.GUI
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
             // Body of the player
-            graphics.FillRectangle(Brushes.SkyBlue,
+            graphics.FillRectangle(Brushes.SkyBlue,     // main color of the player
                 offsetX + player.Position.x * TILE_SIZE, 
                 offsetY + player.Position.y * TILE_SIZE,
                 TILE_SIZE, TILE_SIZE);
@@ -89,6 +89,18 @@ namespace TheMaze.GUI
                 offsetX + player.Position.x * TILE_SIZE,
                 offsetY + player.Position.y * TILE_SIZE,
                 TILE_SIZE, TILE_SIZE);
+
+            // Red is the empty health
+            graphics.FillRectangle(Brushes.Red,
+                offsetX + player.Position.x * TILE_SIZE,
+                offsetY + player.Position.y * TILE_SIZE - TILE_SIZE / 2,
+                TILE_SIZE, TILE_SIZE / 4);
+
+            // On top of it render the actual health
+            graphics.FillRectangle(Brushes.LightSeaGreen,
+                offsetX + player.Position.x * TILE_SIZE,
+                offsetY + player.Position.y * TILE_SIZE - TILE_SIZE / 2,
+                (int)(TILE_SIZE * ((float)player.CurrentHealth / Player.MAX_HP)), TILE_SIZE / 4);
         }
 
         public void DrawEnemies(List<Enemy> enemies)
@@ -99,7 +111,7 @@ namespace TheMaze.GUI
             foreach (Enemy enemy in enemies)
             {
                 // Body of the enemy
-                graphics.FillRectangle(Brushes.HotPink,
+                graphics.FillRectangle(Brushes.HotPink,         // main color of the enemy
                     offsetX + enemy.Position.x * TILE_SIZE, 
                     offsetY + enemy.Position.y * TILE_SIZE,
                     TILE_SIZE, TILE_SIZE);
@@ -125,4 +137,3 @@ namespace TheMaze.GUI
         }
     }
 }
-

@@ -143,6 +143,11 @@ namespace TheMaze
         {
             game.Update();
             DrawGame();
+
+            if (game.IsWon)
+            {
+                // Do some stuff
+            }
         }
 
         private void HandleResizingWithMouse()
