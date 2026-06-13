@@ -11,6 +11,9 @@ namespace TheMaze.GUI
     {
         Dictionary<int, Brush> tileTypes = new Dictionary<int, Brush>();
         public static int TILE_SIZE;
+        private const int INVERTED_THICKNESS_WIDTH = 7;
+
+        private Pen enemyOutlinePen = new Pen(Color.DarkMagenta, TILE_SIZE / INVERTED_THICKNESS_WIDTH);
 
         private Map maze;
         private Graphics graphics;
@@ -67,10 +70,13 @@ namespace TheMaze.GUI
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
-            graphics.FillRectangle(Brushes.CornflowerBlue
-                ,
-                offsetX + player.Position.x * TILE_SIZE, offsetY + player.Position.y * TILE_SIZE,
+            // Body of the player
+            graphics.FillRectangle(Brushes.CornflowerBlue,
+                offsetX + player.Position.x * TILE_SIZE, 
+                offsetY + player.Position.y * TILE_SIZE,
                 TILE_SIZE, TILE_SIZE);
+
+            
         }
 
         public void DrawEnemies(List<Enemy> enemies)
@@ -80,8 +86,15 @@ namespace TheMaze.GUI
 
             foreach (Enemy enemy in enemies)
             {
+                // Inside of the enemy
                 graphics.FillRectangle(Brushes.HotPink,
                     offsetX + enemy.Position.x * TILE_SIZE, 
+                    offsetY + enemy.Position.y * TILE_SIZE,
+                    TILE_SIZE, TILE_SIZE);
+
+                // Outline the enemy
+                graphics.DrawRectangle(enemyOutlinePen,
+                    offsetX + enemy.Position.x * TILE_SIZE,
                     offsetY + enemy.Position.y * TILE_SIZE,
                     TILE_SIZE, TILE_SIZE);
 
