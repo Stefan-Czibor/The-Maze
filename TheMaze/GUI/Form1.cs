@@ -147,6 +147,9 @@ namespace TheMaze
             if (game.IsWon)
             {
                 // Do some stuff
+                timer.Stop();
+                MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
+                SetState(STATE.MENU);
             }
         }
 
