@@ -214,10 +214,21 @@ namespace TheMaze
             if (state != STATE.GAME)
                 return;
 
+
+            // Want to escape to the menu
             if (e.KeyCode == Keys.Escape)
             {
                 timer.Stop();
-                SetState(STATE.MENU);
+                DialogResult result = MessageBox.Show("Are you sure you want to quit?\n" +
+                    "Your progress will be lost.",
+                    "Only losers quit...",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                    SetState(STATE.MENU);
+                else timer.Start();
+
                 return;
             }
 
