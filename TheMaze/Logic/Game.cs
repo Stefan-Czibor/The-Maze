@@ -63,20 +63,20 @@ namespace TheMaze.Logic
                 IsWon = true;
         }
 
-        public void HandleKeyPress(Keys key)
+        public void HandleKeyPress(HashSet<Keys> keys)
         {
             // MOVEMENT
-            if (key == Keys.W || key == Keys.Up)
+            if (keys.Contains(Keys.W) || keys.Contains(Keys.Up))
                 player.MoveUp();
-            else if (key == Keys.S || key == Keys.Down)
+            else if (keys.Contains(Keys.S) || keys.Contains(Keys.Down))
                 player.MoveDown();
-            else if (key == Keys.A || key == Keys.Left)
+            else if (keys.Contains(Keys.A) || keys.Contains(Keys.Left))
                 player.MoveLeft();
-            else if (key == Keys.D || key == Keys.Right)
+            else if (keys.Contains(Keys.D) || keys.Contains(Keys.Right))
                 player.MoveRight();
 
             // ATTACK
-            else if (key == Keys.Space)
+            else if (keys.Contains(Keys.Space))
                 player.Attack(enemies);
         }
     }

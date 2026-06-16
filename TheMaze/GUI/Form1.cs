@@ -25,6 +25,8 @@ namespace TheMaze
         private const int BUTTON_HEIGHT_RATIO = 8;
         private const int FONT_WIDTH_RATIO = 80;
 
+        public HashSet<Keys> pressedKeys = new HashSet<Keys>();
+
         public Form1()
         {
             InitializeComponent();
@@ -143,12 +145,12 @@ namespace TheMaze
 
         private void GameLoop(object sender, EventArgs e)
         {
+            game.HandleKeyPress(pressedKeys);
             game.Update();
             DrawGame();
 
             if (game.IsWon)
             {
-                // Do some stuff
                 timer.Stop();
                 MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
                 SetState(STATE.MENU);
@@ -211,11 +213,11 @@ namespace TheMaze
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
+            // Only want to detect key press if we are in the game
             if (state != STATE.GAME)
                 return;
 
-
-            // Want to escape to the menu
+            //Want to escape to the menu
             if (e.KeyCode == Keys.Escape)
             {
                 timer.Stop();
@@ -231,8 +233,15 @@ namespace TheMaze
 
                 return;
             }
+            // The key pressed is connected to the movement
+            else
+                pressedKeys.Add(e.KeyCode);
+        }
 
-            game.HandleKeyPress(e.KeyCode);
+        protected override void OnKeyUp(KeyEventArgs e)
+        {
+            base.OnKeyUp(e);
+            pressedKeys.Remove(e.KeyCode);
         }
     }
 }
