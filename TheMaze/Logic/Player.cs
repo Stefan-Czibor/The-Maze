@@ -8,7 +8,7 @@ namespace TheMaze.Logic
     {
         public const int MAX_HP = 100;
         private const int ATTACK_DAMAGE = 35;
-        public const int ATTACK_RADIUS = 2;
+        public const int ATTACK_RADIUS = 4;
         private const int ATTACK_EFFECT_TIME = 5;
 
         private const int INVERTED_SPEED = 2;
