@@ -68,7 +68,6 @@ namespace TheMaze.GUI
             }
         }
 
-
         public void DrawScreen(Player player)
         {
 
@@ -86,8 +85,9 @@ namespace TheMaze.GUI
                     {
                         // Player is attacking and the floor is in the attack radius
                         if (player.isAttacking &&
-                            (Math.Abs(i - player.Position.x) <= Player.ATTACK_RADIUS) &&
-                            (Math.Abs(j - player.Position.y) <= Player.ATTACK_RADIUS))
+                            Math.Sqrt(
+                                Math.Pow(i - player.Position.x, 2) +
+                                Math.Pow(j - player.Position.y, 2)) <= Player.ATTACK_RADIUS)
                             brush = tileTypes[Map.ATTACK_FLOOR];
                         // player isn't attacking or isn't in the radius
                         else
