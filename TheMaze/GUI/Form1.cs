@@ -245,6 +245,13 @@ namespace TheMaze
 
                 return;
             }
+
+            else if (e.KeyCode == Keys.Space)
+            {
+                game.player.Attack(game.enemies);
+                return;
+            }
+
             // The key pressed is connected to the movement
             else
                 pressedKeys.Add(e.KeyCode);

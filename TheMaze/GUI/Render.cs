@@ -11,7 +11,7 @@ namespace TheMaze.GUI
     {
         private const int SIGHT_RADIUS = 8;
         private const int TRANSITION_RADIUS = 5;
-        private const int MAX_FOG_ALPHA = 210;
+        private const int MAX_FOG_ALPHA = 240;
         private const int HALF_FOG_ALPHA = 120;
 
         Dictionary<int, Brush> tileTypes = new Dictionary<int, Brush>();
@@ -35,34 +35,31 @@ namespace TheMaze.GUI
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
             int offsetY = (int)(graphics.VisibleClipBounds.Height -  (maze.Height * TILE_SIZE)) / 2  ;
 
-            for (int i = 0; i < maze.Width; i++)
+            using (Brush halfFogBrush = new SolidBrush(Color.FromArgb(HALF_FOG_ALPHA, 0, 0, 0)))
+            using (Brush maxFogBrush = new SolidBrush(Color.FromArgb(MAX_FOG_ALPHA, 0, 0, 0)))
             {
-                for (int j = 0; j < maze.Height; j++)
+                for (int i = 0; i < maze.Width; i++)
                 {
-                    int distanceX = Math.Abs(i - player.Position.x);
-                    int distanceY = Math.Abs(j - player.Position.y);
-                    int distance = Math.Max(distanceX, distanceY);
-
-                    int alpha;
-
-                    // player's close radius
-                    if (distance <= TRANSITION_RADIUS)
-                        alpha = 0;
-
-                    // The transition zone
-                    else if (distance <= SIGHT_RADIUS)
-                        alpha = HALF_FOG_ALPHA;
-
-                    // out of player's vision radius
-                    else
-                        alpha = MAX_FOG_ALPHA;
-
-                    if (alpha == 0)
-                        continue;
-
-                    using (Brush fogBrush = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0)))
+                    for (int j = 0; j < maze.Height; j++)
                     {
-                        graphics.FillRectangle(fogBrush,
+                        int distanceX = Math.Abs(i - player.Position.x);
+                        int distanceY = Math.Abs(j - player.Position.y);
+                        int distance = Math.Max(distanceX, distanceY);
+
+                        Brush currentBrush;
+
+                        // the player's close radius => no need to draw
+                        if (distance <= TRANSITION_RADIUS)
+                            continue;
+
+                        // The transition zone
+                        else if (distance <= SIGHT_RADIUS)
+                            currentBrush = halfFogBrush;
+
+                        else
+                            currentBrush = maxFogBrush;
+
+                        graphics.FillRectangle(currentBrush,
                             offsetX + i * TILE_SIZE,
                             offsetY + j * TILE_SIZE,
                             TILE_SIZE, TILE_SIZE);
@@ -70,6 +67,7 @@ namespace TheMaze.GUI
                 }
             }
         }
+
 
         public void DrawScreen(Player player)
         {
