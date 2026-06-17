@@ -243,5 +243,10 @@ namespace TheMaze
             base.OnKeyUp(e);
             pressedKeys.Remove(e.KeyCode);
         }
+
+        private void BExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

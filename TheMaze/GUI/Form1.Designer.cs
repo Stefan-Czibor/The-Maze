@@ -53,6 +53,7 @@
             BExit.TabIndex = 2;
             BExit.Text = "EXIT TO DESKTOP";
             BExit.UseVisualStyleBackColor = true;
+            BExit.Click += BExit_Click;
             // 
             // BBack
             // 

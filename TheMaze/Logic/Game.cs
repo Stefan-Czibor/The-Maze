@@ -65,6 +65,11 @@ namespace TheMaze.Logic
 
         public void HandleKeyPress(HashSet<Keys> keys)
         {
+            // ATTACK
+            if (keys.Contains(Keys.Space))
+                player.Attack(enemies);
+
+            // Player didn't built up enough 'momentum' to move
             if (!player.CanMove())
                 return;
 
@@ -77,10 +82,6 @@ namespace TheMaze.Logic
                 player.MoveLeft();
             else if (keys.Contains(Keys.D) || keys.Contains(Keys.Right))
                 player.MoveRight();
-
-            // ATTACK
-            else if (keys.Contains(Keys.Space))
-                player.Attack(enemies);
         }
     }
 }
