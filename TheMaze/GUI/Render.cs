@@ -9,6 +9,11 @@ namespace TheMaze.GUI
 {
     internal class Render
     {
+        private const int SIGHT_RADIUS = 8;
+        private const int TRANSITION_RADIUS = 5;
+        private const int MAX_FOG_ALPHA = 210;
+        private const int HALF_FOG_ALPHA = 120;
+
         Dictionary<int, Brush> tileTypes = new Dictionary<int, Brush>();
         Dictionary<string, Pen> penTypes = new Dictionary<string, Pen>();
         public static int TILE_SIZE;
@@ -23,6 +28,36 @@ namespace TheMaze.GUI
             this.graphics = graphics;
             InitializeBrushes();
             InitializePens();
+        }
+
+        public void DrawFog(Player player)
+        {
+            int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
+            int offsetY = (int)(graphics.VisibleClipBounds.Height -  (maze.Height * TILE_SIZE) / 2);
+
+            for (int i = 0; i < maze.Width; i++)
+            {
+                for (int j = 0; j < maze.Height; j++)
+                {
+                    int distanceX = Math.Abs(i - player.Position.x);
+                    int distanceY = Math.Abs(j - player.Position.y);
+                    int distance = Math.Max(distanceX, distanceY);
+
+                    int alpha;
+
+                    // player's close radius
+                    if (distance <= TRANSITION_RADIUS)
+                        alpha = 0;
+
+                    // The transition zone
+                    else if (distance <= SIGHT_RADIUS)
+                        alpha = HALF_FOG_ALPHA;
+
+                    // out of player's vision radius
+                    else
+                        alpha = MAX_FOG_ALPHA;
+                }
+            }
         }
 
         public void DrawScreen(Player player)
