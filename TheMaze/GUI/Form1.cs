@@ -36,11 +36,21 @@ namespace TheMaze
             InitializeMenuButtons();
             InitializeGame();
 
+            BlockFocusFromMenu();
+
             this.KeyPreview = true;
             widthToHeightRatio = (float)this.ClientSize.Width / this.ClientSize.Height;
             previousSize = this.ClientSize;
             this.DoubleBuffered = true;
             previousWindowState = this.WindowState;
+        }
+
+        private void BlockFocusFromMenu()
+        {
+            BStart.TabStop = false;
+            BSettings.TabStop = false;
+            BExit.TabStop = false;
+            BBack.TabStop = false;
         }
 
         private void InitializeGameDisplay()
@@ -133,6 +143,7 @@ namespace TheMaze
             game = new Game(maze);
             InitializeCanvas();
             timer.Start();
+            this.Focus();
         }
 
         private void DrawGame()
@@ -140,6 +151,7 @@ namespace TheMaze
             render.DrawScreen(game.player);
             render.DrawEnemies(game.enemies);
             render.DrawPlayer(game.player);
+            render.DrawFog(game.player);
             PBGameScreen.Refresh();
         }
 

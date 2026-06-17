@@ -33,7 +33,7 @@ namespace TheMaze.GUI
         public void DrawFog(Player player)
         {
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
-            int offsetY = (int)(graphics.VisibleClipBounds.Height -  (maze.Height * TILE_SIZE) / 2);
+            int offsetY = (int)(graphics.VisibleClipBounds.Height -  (maze.Height * TILE_SIZE)) / 2  ;
 
             for (int i = 0; i < maze.Width; i++)
             {
@@ -56,6 +56,17 @@ namespace TheMaze.GUI
                     // out of player's vision radius
                     else
                         alpha = MAX_FOG_ALPHA;
+
+                    if (alpha == 0)
+                        continue;
+
+                    using (Brush fogBrush = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0)))
+                    {
+                        graphics.FillRectangle(fogBrush,
+                            offsetX + i * TILE_SIZE,
+                            offsetY + j * TILE_SIZE,
+                            TILE_SIZE, TILE_SIZE);
+                    }
                 }
             }
         }

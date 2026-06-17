@@ -72,7 +72,7 @@ namespace TheMaze.Logic
             // Player didn't built up enough 'momentum' to move
             if (!player.CanMove())
                 return;
-
+              
             // MOVEMENT
             if (keys.Contains(Keys.W) || keys.Contains(Keys.Up))
                 player.MoveUp();
