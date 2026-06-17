@@ -7,10 +7,12 @@ namespace TheMaze.Logic
     internal class Player
     {
         public const int MAX_HP = 100;
-        private const int SPEED = 1;
         private const int ATTACK_DAMAGE = 35;
         public const int ATTACK_RADIUS = 2;
         private const int ATTACK_EFFECT_TIME = 5;
+
+        private const int INVERTED_SPEED = 2;
+        private int moveCounter = 0;
 
         private Map map;
 
@@ -66,10 +68,19 @@ namespace TheMaze.Logic
                 map.EndPosition.y <= Position.y && Position.y < (map.EndPosition.y + map.FloorWidth);
         }
 
+        public bool CanMove()
+        {
+            moveCounter++;
+            if (moveCounter < INVERTED_SPEED)
+                return false;
+
+            moveCounter = 0;
+            return true;
+        }
         public void Move(int dx, int dy)
         {
-            int newX = Position.x + dx * SPEED;
-            int newY = Position.y + dy * SPEED;
+            int newX = Position.x + dx;
+            int newY = Position.y + dy;
 
             if (!map.IsWall(newX, newY))
             {

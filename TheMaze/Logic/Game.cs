@@ -65,6 +65,9 @@ namespace TheMaze.Logic
 
         public void HandleKeyPress(HashSet<Keys> keys)
         {
+            if (!player.CanMove())
+                return;
+
             // MOVEMENT
             if (keys.Contains(Keys.W) || keys.Contains(Keys.Up))
                 player.MoveUp();
