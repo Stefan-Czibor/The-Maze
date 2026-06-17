@@ -44,7 +44,7 @@ namespace TheMaze.GUI
                     {
                         int distanceX = Math.Abs(i - player.Position.x);
                         int distanceY = Math.Abs(j - player.Position.y);
-                        int distance = Math.Max(distanceX, distanceY);
+                        double distance = Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
 
                         Brush currentBrush;
 
