@@ -44,8 +44,8 @@ namespace TheMaze.Logic
         public bool IsInRadius(Player player, int radius)
         {
             double distance = Math.Sqrt(
-                (player.Position.x - Position.x) * player.Position.x - Position.x) +
-                (player.Position.y - Position.y) * (player.Position.y - Position.y);
+                (player.Position.x - Position.x) * (player.Position.x - Position.x) +
+                (player.Position.y - Position.y) * (player.Position.y - Position.y));
 
             return distance <= radius;
         }
