@@ -40,10 +40,10 @@ namespace TheMaze.Logic
                 new Pos(0, 1),      // Down
             };
 
-        public Map(int width, int height, int floorWidth, int wallWidth)
+        public Map(int width, int height, int floorWidth, int wallThickness)
         {
             FloorWidth = floorWidth;
-            WallWidth = wallWidth;
+            WallWidth = wallThickness;
             JumpSize = FloorWidth + WallWidth;
             random = new Random();
 

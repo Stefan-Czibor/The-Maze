@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Security.Policy;
+using System.Text;
+
+namespace TheMaze.Logic
+{
+    internal class Settings
+    {
+        // Map
+        public int mapWidth = 50;
+        public int mapHeight = 50;
+        public int floorWidth = 4;
+        public int wallThickness = 2;
+        public int darkFogIntensity = 240;
+        public int lightFogIntensity = 120;
+
+        // Player
+        public int playerAttackRadius = 4;
+        public int playerAttackDamage = 35;
+        public int playerSlowness = 2;
+        public int playerHealth = 100;
+        public int playerStrongVisionRadius = 3;
+        public int playerWeakVisionRadius = 7;
+
+        // Enemy
+        public int enemySlowness = 4;
+        public int enemyDamage = 10;
+        public int enemyVisionRadius = 7;
+        public int enemyDensityRatio = 200;
+    }
+}
