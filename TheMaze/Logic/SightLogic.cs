@@ -35,13 +35,14 @@ namespace TheMaze.Logic
                     if (distanceFromPlayer > sightRadius) continue;
 
                     // Check if there is a line without obstacles between the block and the player
-                    if (Bresenham(playerPos.x, playerPos.y, x, y))
+                    if (VisibleFromPlayer(playerPos.x, playerPos.y, x, y))
                         visible[x, y] = true;
                 }
             }
         }
 
-        private bool Bresenham(int x_0, int y_0, int x_1, int y_1)
+        // Bresenham's algorithm
+        private bool VisibleFromPlayer(int x_0, int y_0, int x_1, int y_1)
         {
             // horizontal distance
             int dx = Math.Abs(x_1 - x_0);
