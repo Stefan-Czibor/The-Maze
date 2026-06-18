@@ -1,6 +1,7 @@
 using System.Drawing.Text;
 using TheMaze.GUI;
 using TheMaze.Logic;
+using static System.Windows.Forms.AxHost;
 
 namespace TheMaze
 {
@@ -82,6 +83,10 @@ namespace TheMaze
 
         private void InitializeMenuButtons()
         {
+            //settings menu
+            panelSettingsMenu.Size = this.ClientSize;
+            panelSettingsMenu.Location = new Point(0, 0);
+
             // MAIN MENU buttons
             Button[] buttons = { BStart, BSettings, BExit };
             int buttonCount = buttons.Length;
@@ -90,7 +95,7 @@ namespace TheMaze
             int buttonHeight = this.ClientSize.Height / BUTTON_HEIGHT_RATIO;
             int centerX = (this.ClientSize.Width - buttonWidth) / 2;
             int fontSize = this.ClientSize.Width / FONT_WIDTH_RATIO;
-            int indentBetweenButtons = (this.ClientSize.Height - (buttonCount * 2) * buttonHeight) / (buttonCount * 2);
+            int indentBetweenButtons = (this.ClientSize.Height - buttonCount * 2 * buttonHeight) / (buttonCount * 2);
 
             for (int i = 0; i < buttonCount; i++)
             {
@@ -107,19 +112,28 @@ namespace TheMaze
 
             float SIZE_RATIO = 3f/4f;
             int settingsWidth = (int)(buttonWidth * SIZE_RATIO);
-            int settingsHeight = (int)(buttonHeight * SIZE_RATIO);
+            int settingsHeight = (int)(buttonHeight);
 
             int panelCenterX = (panelSettingsMenu.Width - settingsWidth) / 2;
-            int settingsIndent = (panelSettingsMenu.Height - (settingsButtonCount * settingsHeight)) / (settingsButtonCount + 1);
+            int gapBetweenSettings = (int)(panelSettingsMenu.Height * 0.04f);
+            int totalBlockHeight = (settingsButtonCount * settingsHeight) + ((settingsButtonCount - 1) * gapBetweenSettings);
+            int startY = (panelSettingsMenu.Height - totalBlockHeight) / 2;
 
             for (int i = 0; i < settingsButtonCount; i++)
             {
                 settingsButtons[i].Width = settingsWidth;
                 settingsButtons[i].Height = settingsHeight;
                 settingsButtons[i].Left = panelCenterX;
-                settingsButtons[i].Top = settingsIndent + i * (settingsHeight + settingsIndent);
+                settingsButtons[i].Top = startY + i * (settingsHeight + gapBetweenSettings);
                 settingsButtons[i].Font = new Font("Comic Sans MS", fontSize);
             }
+
+            // Go back button
+            BBack.Width = settingsWidth;
+            BBack.Height = settingsHeight;
+            BBack.Font = new Font("Comic Sans MS", fontSize);
+            BBack.Left = panelSettingsMenu.Width - BBack.Width - 20;
+            BBack.Top = panelSettingsMenu.Height - BBack.Height - 20;
         }
 
         private void InitializeGame()
