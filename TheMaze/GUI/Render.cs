@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Imaging.Effects;
 using System.Numerics;
 using System.Runtime;
 using System.Text;
@@ -9,8 +10,6 @@ namespace TheMaze.GUI
 {
     internal class Render
     {
-        private const int SIGHT_RADIUS = 8;
-        private const int TRANSITION_RADIUS = 5;
         private const int MAX_FOG_ALPHA = 240;
         private const int HALF_FOG_ALPHA = 120;
 
@@ -33,37 +32,53 @@ namespace TheMaze.GUI
         public void DrawFog(Player player)
         {
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
-            int offsetY = (int)(graphics.VisibleClipBounds.Height -  (maze.Height * TILE_SIZE)) / 2  ;
+            int offsetY = (int)(graphics.VisibleClipBounds.Height - (maze.Height * TILE_SIZE)) / 2;
 
-            using (Brush halfFogBrush = new SolidBrush(Color.FromArgb(HALF_FOG_ALPHA, 0, 0, 0)))
-            using (Brush maxFogBrush = new SolidBrush(Color.FromArgb(MAX_FOG_ALPHA, 0, 0, 0)))
+            for (int i = 0; i < maze.Width; i++)
             {
-                for (int i = 0; i < maze.Width; i++)
+                for (int j = 0; j < maze.Height; j++)
                 {
-                    for (int j = 0; j < maze.Height; j++)
+
+                    // block is in the NON visible area
+                    if (!player.pov.visible[i, j])
                     {
-                        int distanceX = Math.Abs(i - player.Position.x);
-                        int distanceY = Math.Abs(j - player.Position.y);
-                        double distance = Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
+                        // paint it black
+                        using (Brush fogBrush = new SolidBrush(Color.FromArgb(MAX_FOG_ALPHA, 0, 0, 0)))
+                            graphics.FillRectangle(fogBrush,
+                                offsetX + i * TILE_SIZE,
+                                offsetY + j * TILE_SIZE,
+                                TILE_SIZE, TILE_SIZE);
+                        continue;
+                    }
+                    // Should be visible
 
-                        Brush currentBrush;
+                    int distanceX = Math.Abs(i - player.Position.x);
+                    int distanceY = Math.Abs(j - player.Position.y);
+                    double distanceFromPlayer = Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
 
-                        // the player's close radius => no need to draw
-                        if (distance <= TRANSITION_RADIUS)
-                            continue;
+                    int alpha;
 
-                        // The transition zone
-                        else if (distance <= SIGHT_RADIUS)
-                            currentBrush = halfFogBrush;
+                    // fully visible zone
+                    if (distanceFromPlayer <= Player.STRONG_SIGHT_RADIUS)
+                        continue;
 
-                        else
-                            currentBrush = maxFogBrush;
+                    // transition zone
+                    else if (distanceFromPlayer <= Player.WEAK_SIGHT_RADIUS)
+                    {
+                        // The ratio about how far is that from the player
+                        double ratio = (distanceFromPlayer - Player.STRONG_SIGHT_RADIUS) /
+                            (Player.WEAK_SIGHT_RADIUS - Player.STRONG_SIGHT_RADIUS);
+                        alpha = (int)(ratio * HALF_FOG_ALPHA);
+                    }
+                    // too far away from the player
+                    else
+                        alpha = MAX_FOG_ALPHA;
 
-                        graphics.FillRectangle(currentBrush,
+                    using (Brush fogBrush = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0)))
+                        graphics.FillRectangle(fogBrush,
                             offsetX + i * TILE_SIZE,
                             offsetY + j * TILE_SIZE,
                             TILE_SIZE, TILE_SIZE);
-                    }
                 }
             }
         }

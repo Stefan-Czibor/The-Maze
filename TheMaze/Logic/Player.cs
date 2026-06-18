@@ -10,11 +10,15 @@ namespace TheMaze.Logic
         private const int ATTACK_DAMAGE = 35;
         public const int ATTACK_RADIUS = 4;
         private const int ATTACK_EFFECT_TIME = 5;
+        public const int STRONG_SIGHT_RADIUS = 3;
+        public const int WEAK_SIGHT_RADIUS = 7;
 
         private const int INVERTED_SPEED = 2;
         private int moveCounter = 0;
 
         private Map map;
+
+        public SightLogic pov;
 
         public Pos Position;
         public int CurrentHealth;
@@ -27,6 +31,7 @@ namespace TheMaze.Logic
             this.map = map;
             Position = map.StartPosition;
             CurrentHealth = MAX_HP;
+            pov = new SightLogic(map, WEAK_SIGHT_RADIUS);
         }
 
         public void TakeDamage(int damage)
@@ -60,6 +65,8 @@ namespace TheMaze.Logic
 
             if (attackTimer == 0)
                 isAttacking = false;
+
+            pov.WhatIsVisibleFromHere(Position);
         }
 
         public bool FoundExit(Map map)
