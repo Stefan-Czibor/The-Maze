@@ -112,13 +112,13 @@ namespace TheMaze
             switch (newState)
             {
                 case STATE.MENU:
-                    UniqueCase(true, true, true, false, false);
+                    UniqueCase(true, true, true, false, false, false);
                     break;
                 case STATE.SETTINGS:
-                    UniqueCase(false, false, false, true, false);
+                    UniqueCase(false, false, false, true, false, true);
                     break;
                 case STATE.GAME:
-                    UniqueCase(false, false, false, false, true);
+                    UniqueCase(false, false, false, false, true, false);
                     break;
                 default:
                     break;
@@ -126,13 +126,14 @@ namespace TheMaze
             state = newState;
         }
 
-        public void UniqueCase(bool start, bool settings, bool exit, bool back, bool screen)
+        public void UniqueCase(bool start, bool settings, bool exit, bool back, bool screen, bool settingsPanel)
         {
             BStart.Visible = start;
             BSettings.Visible = settings;
             BExit.Visible = exit;
             BBack.Visible = back;
             PBGameScreen.Visible = screen;
+            panelSettingsMenu.Visible = settingsPanel;
         }
 
         private void BStart_Click(object sender, EventArgs e)
@@ -266,6 +267,21 @@ namespace TheMaze
         private void BExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void BSettings_Click(object sender, EventArgs e)
+        {
+            SetState(STATE.SETTINGS);
+        }
+
+        private void BBack_Click(object sender, EventArgs e)
+        {
+            SetState(STATE.MENU);
+        }
+
+        private void BMapSettings_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

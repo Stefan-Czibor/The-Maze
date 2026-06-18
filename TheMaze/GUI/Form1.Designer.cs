@@ -33,7 +33,12 @@
             BBack = new Button();
             PBGameScreen = new PictureBox();
             BStart = new Button();
+            panelSettingsMenu = new Panel();
+            BEnemySettings = new Button();
+            BPlayerSettings = new Button();
+            BMapSettings = new Button();
             ((System.ComponentModel.ISupportInitialize)PBGameScreen).BeginInit();
+            panelSettingsMenu.SuspendLayout();
             SuspendLayout();
             // 
             // BSettings
@@ -44,6 +49,7 @@
             BSettings.TabIndex = 1;
             BSettings.Text = "SETTINGS";
             BSettings.UseVisualStyleBackColor = true;
+            BSettings.Click += BSettings_Click;
             // 
             // BExit
             // 
@@ -57,12 +63,13 @@
             // 
             // BBack
             // 
-            BBack.Location = new Point(704, 480);
+            BBack.Location = new Point(744, 568);
             BBack.Name = "BBack";
             BBack.Size = new Size(251, 75);
             BBack.TabIndex = 3;
             BBack.Text = "GO BACK";
             BBack.UseVisualStyleBackColor = true;
+            BBack.Click += BBack_Click;
             // 
             // PBGameScreen
             // 
@@ -83,12 +90,52 @@
             BStart.UseVisualStyleBackColor = true;
             BStart.Click += BStart_Click;
             // 
+            // panelSettingsMenu
+            // 
+            panelSettingsMenu.Controls.Add(BEnemySettings);
+            panelSettingsMenu.Controls.Add(BPlayerSettings);
+            panelSettingsMenu.Controls.Add(BMapSettings);
+            panelSettingsMenu.Controls.Add(BBack);
+            panelSettingsMenu.Location = new Point(3, 12);
+            panelSettingsMenu.Name = "panelSettingsMenu";
+            panelSettingsMenu.Size = new Size(1020, 671);
+            panelSettingsMenu.TabIndex = 5;
+            panelSettingsMenu.Visible = false;
+            // 
+            // BEnemySettings
+            // 
+            BEnemySettings.Location = new Point(224, 308);
+            BEnemySettings.Name = "BEnemySettings";
+            BEnemySettings.Size = new Size(255, 39);
+            BEnemySettings.TabIndex = 6;
+            BEnemySettings.Text = "Enemy";
+            BEnemySettings.UseVisualStyleBackColor = true;
+            // 
+            // BPlayerSettings
+            // 
+            BPlayerSettings.Location = new Point(419, 136);
+            BPlayerSettings.Name = "BPlayerSettings";
+            BPlayerSettings.Size = new Size(249, 56);
+            BPlayerSettings.TabIndex = 5;
+            BPlayerSettings.Text = "PLAYER";
+            BPlayerSettings.UseVisualStyleBackColor = true;
+            // 
+            // BMapSettings
+            // 
+            BMapSettings.Location = new Point(178, 150);
+            BMapSettings.Name = "BMapSettings";
+            BMapSettings.Size = new Size(112, 34);
+            BMapSettings.TabIndex = 4;
+            BMapSettings.Text = "MAP";
+            BMapSettings.UseVisualStyleBackColor = true;
+            BMapSettings.Click += BMapSettings_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1020, 673);
-            Controls.Add(BBack);
+            Controls.Add(panelSettingsMenu);
             Controls.Add(BExit);
             Controls.Add(BSettings);
             Controls.Add(BStart);
@@ -97,6 +144,7 @@
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)PBGameScreen).EndInit();
+            panelSettingsMenu.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -106,5 +154,9 @@
         private Button BBack;
         private PictureBox PBGameScreen;
         private Button BStart;
+        private Panel panelSettingsMenu;
+        private Button BPlayerSettings;
+        private Button BMapSettings;
+        private Button BEnemySettings;
     }
 }
