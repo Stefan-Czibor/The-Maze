@@ -1,3 +1,4 @@
+using System.Drawing.Text;
 using TheMaze.GUI;
 using TheMaze.Logic;
 
@@ -81,6 +82,7 @@ namespace TheMaze
 
         private void InitializeMenuButtons()
         {
+            // MAIN MENU buttons
             Button[] buttons = { BStart, BSettings, BExit };
             int buttonCount = buttons.Length;
 
@@ -97,6 +99,26 @@ namespace TheMaze
                 buttons[i].Left = centerX;
                 buttons[i].Top = this.ClientSize.Height / (buttonCount + 1) + i * (buttonHeight + indentBetweenButtons);
                 buttons[i].Font = new Font("Comic Sans MS", fontSize);
+            }
+
+            // Settings menu buttons
+            Button[] settingsButtons = { BMapSettings, BPlayerSettings, BEnemySettings };
+            int settingsButtonCount = settingsButtons.Length;
+
+            float SIZE_RATIO = 3f/4f;
+            int settingsWidth = (int)(buttonWidth * SIZE_RATIO);
+            int settingsHeight = (int)(buttonHeight * SIZE_RATIO);
+
+            int panelCenterX = (panelSettingsMenu.Width - settingsWidth) / 2;
+            int settingsIndent = (panelSettingsMenu.Height - (settingsButtonCount * settingsHeight)) / (settingsButtonCount + 1);
+
+            for (int i = 0; i < settingsButtonCount; i++)
+            {
+                settingsButtons[i].Width = settingsWidth;
+                settingsButtons[i].Height = settingsHeight;
+                settingsButtons[i].Left = panelCenterX;
+                settingsButtons[i].Top = settingsIndent + i * (settingsHeight + settingsIndent);
+                settingsButtons[i].Font = new Font("Comic Sans MS", fontSize);
             }
         }
 
