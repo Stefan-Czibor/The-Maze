@@ -10,6 +10,7 @@ namespace TheMaze
         enum STATE { MENU, SETTINGS, GAME };
         STATE state;
         Map maze;
+        Settings settings = new Settings();
 
         Bitmap canvas;
         Graphics graphics;
@@ -110,9 +111,9 @@ namespace TheMaze
             Button[] settingsButtons = { BMapSettings, BPlayerSettings, BEnemySettings };
             int settingsButtonCount = settingsButtons.Length;
 
-            float SIZE_RATIO = 3f/4f;
+            float SIZE_RATIO = 3f / 4f;
             int settingsWidth = (int)(buttonWidth * SIZE_RATIO);
-            int settingsHeight = (int)(buttonHeight);
+            int settingsHeight = buttonHeight;
 
             int panelCenterX = (panelSettingsMenu.Width - settingsWidth) / 2;
             int gapBetweenSettings = (int)(panelSettingsMenu.Height * 0.04f);
@@ -175,7 +176,7 @@ namespace TheMaze
         private void BStart_Click(object sender, EventArgs e)
         {
             timer.Stop();
-            maze = new Map(50, 49, 4, 2);
+            maze = new Map(settings.mapWidth, settings.mapHeight, settings.floorWidth, settings.wallThickness);
             SetState(STATE.GAME);
             game = new Game(maze);
             InitializeCanvas();
@@ -316,6 +317,16 @@ namespace TheMaze
         }
 
         private void BMapSettings_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BEnemySettings_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BPlayerSettings_Click(object sender, EventArgs e)
         {
 
         }
