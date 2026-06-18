@@ -38,6 +38,7 @@ namespace TheMaze
             InitializeGameDisplay();
             InitializeMenuButtons();
             InitializeGame();
+            InitializeTrackbars();
 
             BlockFocusFromMenu();
 
@@ -142,6 +143,60 @@ namespace TheMaze
             timer = new System.Windows.Forms.Timer();
             timer.Interval = FPS;
             timer.Tick += GameLoop;
+        }
+
+        private void InitializeTrackbars()
+        {
+
+            // Map
+            TBMapWidth.Scroll += UpdateMapSettings;
+            TBMapHeight.Scroll += UpdateMapSettings;
+            TBFloorWidth.Scroll += UpdateMapSettings;
+            TBWallThickness.Scroll += UpdateMapSettings;
+            TBDarkFogIntensity.Scroll += UpdateMapSettings;
+            TBLightFOgIntensity.Scroll += UpdateMapSettings;
+
+            // Player
+            TBPlayerAttackRadius.Scroll += UpdatePlayerSettings;
+            TBPlayerAttackDamage.Scroll += UpdatePlayerSettings;
+            TBPlayerMovementSlowness.Scroll += UpdatePlayerSettings;
+            TBPlayerMaxPlayerHealth.Scroll += UpdatePlayerSettings;
+            TBPlayerStrongVisionRadius.Scroll += UpdatePlayerSettings;
+            TBPlayerWeakVisionRadius.Scroll += UpdatePlayerSettings;
+
+            // Enemy
+            TBEnemySlowness.Scroll += UpdateEnemySettings;
+            TBEnemyDamage.Scroll += UpdateEnemySettings;
+            TBEnemyVisionRadius.Scroll += UpdateEnemySettings;
+            TBEnemyDensityRatio.Scroll += UpdateEnemySettings;
+        }
+
+        private void UpdateMapSettings(object sender, EventArgs e)
+        {
+            settings.mapWidth = TBMapWidth.Value;
+            settings.mapHeight = TBMapHeight.Value;
+            settings.floorWidth = TBFloorWidth.Value;
+            settings.wallThickness = TBWallThickness.Value;
+            settings.darkFogIntensity = TBDarkFogIntensity.Value;
+            settings.lightFogIntensity = TBLightFOgIntensity.Value;
+        }
+
+        private void UpdatePlayerSettings(object sender, EventArgs e)
+        {
+            settings.playerAttackRadius = TBPlayerAttackRadius.Value;
+            settings.playerAttackDamage = TBPlayerAttackDamage.Value;
+            settings.playerSlowness = TBPlayerMovementSlowness.Value;
+            settings.playerHealth = TBPlayerMaxPlayerHealth.Value;
+            settings.playerStrongVisionRadius = TBPlayerStrongVisionRadius.Value;
+            settings.playerWeakVisionRadius = TBPlayerWeakVisionRadius.Value;
+        }
+
+        private void UpdateEnemySettings(object sender, EventArgs e)
+        {
+            settings.enemySlowness = TBEnemySlowness.Value;
+            settings.enemyDamage = TBEnemyDamage.Value;
+            settings.enemyVisionRadius = TBEnemyVisionRadius.Value;
+            settings.enemyDensityRatio = TBEnemyDensityRatio.Value;
         }
 
         private void SetState(STATE newState)
@@ -316,19 +371,48 @@ namespace TheMaze
             SetState(STATE.MENU);
         }
 
+        private void ShowPanel(Panel wantedPanel)
+        {
+            panelEnemySettings.Visible = false;
+            panelPlayerSettings.Visible = false;
+            panelMapSettings.Visible = false;
+
+            wantedPanel.Visible = true;
+
+            wantedPanel.Size = this.ClientSize;
+            wantedPanel.Location = new Point(0, 0);
+        }
+
         private void BMapSettings_Click(object sender, EventArgs e)
         {
-
+            ShowPanel(panelMapSettings);
+            TBMapWidth.Value = settings.mapWidth;
+            TBMapHeight.Value = settings.mapHeight;
+            TBFloorWidth.Value = settings.floorWidth;
+            TBWallThickness.Value = settings.wallThickness;
+            TBDarkFogIntensity.Value = settings.darkFogIntensity;
+            TBLightFOgIntensity.Value = settings.lightFogIntensity;
         }
 
         private void BEnemySettings_Click(object sender, EventArgs e)
         {
-
+            ShowPanel(panelEnemySettings);
+            TBEnemySlowness.Value = settings.enemySlowness;
+            TBEnemyDamage.Value = settings.enemyDamage;
+            TBEnemyVisionRadius.Value = settings.enemyVisionRadius;
+            TBEnemyDensityRatio.Value = settings.enemyDensityRatio;
         }
 
         private void BPlayerSettings_Click(object sender, EventArgs e)
         {
-
+            ShowPanel(panelPlayerSettings);
+            TBPlayerAttackRadius.Value = settings.playerAttackRadius;
+            TBPlayerAttackDamage.Value = settings.playerAttackDamage;
+            TBPlayerMovementSlowness.Value = settings.playerSlowness;
+            TBPlayerMaxPlayerHealth.Value = settings.playerHealth;
+            TBPlayerStrongVisionRadius.Value = settings.playerStrongVisionRadius;
+            TBPlayerWeakVisionRadius.Value = settings.playerWeakVisionRadius;
         }
+
     }
 }

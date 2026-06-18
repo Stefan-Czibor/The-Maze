@@ -11,7 +11,7 @@ namespace TheMaze.Logic
         public const int ATTACK_RADIUS = 4;
         private const int ATTACK_EFFECT_TIME = 5;
         public const int STRONG_SIGHT_RADIUS = 3;
-        public const int WEAK_SIGHT_RADIUS = 7;
+        public const int WEAK_SIGHT_RADIUS = 8;
 
         private const int INVERTED_SPEED = 2;
         private int moveCounter = 0;
