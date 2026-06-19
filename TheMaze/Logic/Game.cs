@@ -6,8 +6,6 @@ namespace TheMaze.Logic
 {
     internal class Game
     {
-        private const int ENEMY_RATIO = 200;
-
         Map maze;
         public Player player;
         public List<Enemy> enemies;
@@ -15,21 +13,21 @@ namespace TheMaze.Logic
 
         public bool IsWon = false;
 
-        public Game(Map maze)
+        public Game(Map maze, Settings settings)
         {
             this.maze = maze;
-            player = new Player(maze);
+            player = new Player(maze, settings);
             random = new Random();
             enemies = new List<Enemy>();
-            SpawnEnemies();
+            SpawnEnemies(settings);
         }
 
-        void SpawnEnemies()
+        void SpawnEnemies(Settings settings)
         {
-            int knightCount = maze.Width * maze.Height / ENEMY_RATIO;
+            int knightCount = maze.Width * maze.Height / settings.enemyDensityRatio;
             for (int i = 0; i < knightCount; i++)
             {
-                Knight enemy = new Knight(maze);
+                Knight enemy = new Knight(maze, settings);
                 PlaceEnemy(enemy);
                 enemies.Add(enemy);
             }

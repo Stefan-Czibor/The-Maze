@@ -425,7 +425,7 @@
             // TBPlayerWeakVisionRadius
             // 
             TBPlayerWeakVisionRadius.Location = new Point(239, 324);
-            TBPlayerWeakVisionRadius.Maximum = 30;
+            TBPlayerWeakVisionRadius.Maximum = 15;
             TBPlayerWeakVisionRadius.Minimum = 1;
             TBPlayerWeakVisionRadius.Name = "TBPlayerWeakVisionRadius";
             TBPlayerWeakVisionRadius.Size = new Size(90, 69);
@@ -441,12 +441,10 @@
             TBPlayerMovementSlowness.Size = new Size(99, 69);
             TBPlayerMovementSlowness.TabIndex = 13;
             TBPlayerMovementSlowness.Value = 2;
-
             // 
             // TBPlayerStrongVisionRadius
             // 
             TBPlayerStrongVisionRadius.Location = new Point(264, 221);
-            TBPlayerStrongVisionRadius.Maximum = 20;
             TBPlayerStrongVisionRadius.Minimum = 1;
             TBPlayerStrongVisionRadius.Name = "TBPlayerStrongVisionRadius";
             TBPlayerStrongVisionRadius.Size = new Size(73, 69);

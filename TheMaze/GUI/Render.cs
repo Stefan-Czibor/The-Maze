@@ -10,8 +10,8 @@ namespace TheMaze.GUI
 {
     internal class Render
     {
-        private const int MAX_FOG_ALPHA = 240;
-        private const int HALF_FOG_ALPHA = 120;
+        private int maxFogAlpha;
+        private int halfFogAlpha;
 
         Dictionary<int, Brush> tileTypes = new Dictionary<int, Brush>();
         Dictionary<string, Pen> penTypes = new Dictionary<string, Pen>();
@@ -21,10 +21,12 @@ namespace TheMaze.GUI
         private Map maze;
         private Graphics graphics;
 
-        public Render(Map maze, Graphics graphics)
+        public Render(Map maze, Graphics graphics, Settings settings)
         {
             this.maze = maze;
             this.graphics = graphics;
+            maxFogAlpha = settings.darkFogIntensity;
+            halfFogAlpha = settings.lightFogIntensity;
             InitializeBrushes();
             InitializePens();
         }
@@ -43,7 +45,7 @@ namespace TheMaze.GUI
                     if (!player.pov.visible[i, j])
                     {
                         // paint it black
-                        using (Brush fogBrush = new SolidBrush(Color.FromArgb(MAX_FOG_ALPHA, 0, 0, 0)))
+                        using (Brush fogBrush = new SolidBrush(Color.FromArgb(maxFogAlpha, 0, 0, 0)))
                             graphics.FillRectangle(fogBrush,
                                 offsetX + i * TILE_SIZE,
                                 offsetY + j * TILE_SIZE,
@@ -59,20 +61,20 @@ namespace TheMaze.GUI
                     int alpha;
 
                     // fully visible zone
-                    if (distanceFromPlayer <= Player.STRONG_SIGHT_RADIUS)
+                    if (distanceFromPlayer <= player.StrongVisionRadius)
                         continue;
 
                     // transition zone
-                    else if (distanceFromPlayer <= Player.WEAK_SIGHT_RADIUS)
+                    else if (distanceFromPlayer <= player.WeakVisionRadius)
                     {
                         // The ratio about how far is that from the player
-                        double ratio = (distanceFromPlayer - Player.STRONG_SIGHT_RADIUS) /
-                            (Player.WEAK_SIGHT_RADIUS - Player.STRONG_SIGHT_RADIUS);
-                        alpha = (int)(ratio * HALF_FOG_ALPHA);
+                        double ratio = (distanceFromPlayer - player.StrongVisionRadius) /
+                            (player.WeakVisionRadius - player.StrongVisionRadius);
+                        alpha = (int)(ratio * halfFogAlpha);
                     }
                     // too far away from the player
                     else
-                        alpha = MAX_FOG_ALPHA;
+                        alpha = maxFogAlpha;
 
                     using (Brush fogBrush = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0)))
                         graphics.FillRectangle(fogBrush,
@@ -102,7 +104,7 @@ namespace TheMaze.GUI
                         if (player.isAttacking &&
                             Math.Sqrt(
                                 Math.Pow(i - player.Position.x, 2) +
-                                Math.Pow(j - player.Position.y, 2)) <= Player.ATTACK_RADIUS)
+                                Math.Pow(j - player.Position.y, 2)) <= player.AttackRadius)
                             brush = tileTypes[Map.ATTACK_FLOOR];
                         // player isn't attacking or isn't in the radius
                         else
@@ -159,7 +161,7 @@ namespace TheMaze.GUI
             graphics.FillRectangle(Brushes.LightSeaGreen,
                 offsetX + player.Position.x * TILE_SIZE,
                 offsetY + player.Position.y * TILE_SIZE - TILE_SIZE / 2,
-                (int)(TILE_SIZE * ((float)player.CurrentHealth / Player.MAX_HP)), TILE_SIZE / 4);
+                (int)(TILE_SIZE * ((float)player.CurrentHealth / player.MaxHealth)), TILE_SIZE / 4);
         }
 
         public void DrawEnemies(List<Enemy> enemies)

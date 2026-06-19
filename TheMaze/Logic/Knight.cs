@@ -6,15 +6,18 @@ namespace TheMaze.Logic
 {
     internal class Knight : Enemy
     {
-        private const int INVERTED_KNIGHT_SPEED = 4;
-        private const int KNIGHT_DAMAGE = 3;
-        private const int KNIGHT_SIGHT_RADIUS = 7;
         private const int KNIGHT_ATTACK_RADIUS = 1;
-        public Knight(Map map) : base(map, INVERTED_KNIGHT_SPEED, KNIGHT_DAMAGE, KNIGHT_SIGHT_RADIUS, KNIGHT_ATTACK_RADIUS) {}
+        private Settings settings;
+        public Knight(Map map, Settings settings) 
+            : base(map, settings.enemySlowness, settings.enemyDamage, 
+                  settings.enemyVisionRadius, KNIGHT_ATTACK_RADIUS)
+        {
+            this.settings = settings;
+        }
 
         public override void Attack(Player player)
         {
-            player.TakeDamage(KNIGHT_DAMAGE);
+            player.TakeDamage(settings.enemyDamage);
         }
     }
 }

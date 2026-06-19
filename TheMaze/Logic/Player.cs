@@ -6,18 +6,17 @@ namespace TheMaze.Logic
 {
     internal class Player
     {
-        public const int MAX_HP = 100;
-        private const int ATTACK_DAMAGE = 35;
-        public const int ATTACK_RADIUS = 4;
         private const int ATTACK_EFFECT_TIME = 5;
-        public const int STRONG_SIGHT_RADIUS = 3;
-        public const int WEAK_SIGHT_RADIUS = 8;
 
-        private const int INVERTED_SPEED = 2;
+        public int MaxHealth = 100;
+        public int AttackDamage = 35;
+        public int AttackRadius = 4;
+        public int StrongVisionRadius = 3;
+        public int WeakVisionRadius = 8;
+        public int Slowness = 2;
+
         private int moveCounter = 0;
-
         private Map map;
-
         public SightLogic pov;
 
         public Pos Position;
@@ -26,12 +25,20 @@ namespace TheMaze.Logic
         public bool isAttacking = false;
         public int attackTimer;
 
-        public Player(Map map)
+        public Player(Map map, Settings settings)
         {
             this.map = map;
             Position = map.StartPosition;
-            CurrentHealth = MAX_HP;
-            pov = new SightLogic(map, WEAK_SIGHT_RADIUS);
+
+            MaxHealth = settings.playerHealth;
+            CurrentHealth = MaxHealth;
+            AttackDamage = settings.playerAttackDamage;
+            AttackRadius = settings.playerAttackRadius;
+            Slowness = settings.playerSlowness;
+            StrongVisionRadius = settings.playerStrongVisionRadius;
+            WeakVisionRadius = settings.playerWeakVisionRadius;
+
+            pov = new SightLogic(map, settings.playerWeakVisionRadius);
         }
 
         public void TakeDamage(int damage)
@@ -50,8 +57,8 @@ namespace TheMaze.Logic
         {
             foreach (Enemy enemy in enemies)
             {
-                if (enemy.IsInRadius(this, ATTACK_RADIUS))
-                    enemy.TakeDamage(ATTACK_DAMAGE);
+                if (enemy.IsInRadius(this, AttackRadius))
+                    enemy.TakeDamage(AttackDamage);
             }
 
             isAttacking = true;
@@ -78,7 +85,7 @@ namespace TheMaze.Logic
         public bool CanMove()
         {
             moveCounter++;
-            if (moveCounter < INVERTED_SPEED)
+            if (moveCounter < Slowness)
                 return false;
 
             moveCounter = 0;

@@ -80,7 +80,7 @@ namespace TheMaze
             canvas = new Bitmap(this.ClientSize.Width, this.ClientSize.Height);
             graphics = Graphics.FromImage(canvas);
             PBGameScreen.Image = canvas;
-            render = new Render(maze, graphics);
+            render = new Render(maze, graphics, settings);
         }
 
         private void InitializeMenuButtons()
@@ -233,7 +233,7 @@ namespace TheMaze
             timer.Stop();
             maze = new Map(settings.mapWidth, settings.mapHeight, settings.floorWidth, settings.wallThickness);
             SetState(STATE.GAME);
-            game = new Game(maze);
+            game = new Game(maze, settings);
             InitializeCanvas();
             timer.Start();
             this.Focus();

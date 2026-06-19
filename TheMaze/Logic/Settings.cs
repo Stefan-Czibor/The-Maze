@@ -8,10 +8,10 @@ namespace TheMaze.Logic
     internal class Settings
     {
         // Map
-        public int mapWidth = 125;
-        public int mapHeight = 125;
-        public int floorWidth = 20;
-        public int wallThickness = 3;
+        public int mapWidth = 50;
+        public int mapHeight = 50;
+        public int floorWidth = 4;
+        public int wallThickness = 2;
         public int darkFogIntensity = 240;
         public int lightFogIntensity = 120;
 
@@ -20,8 +20,8 @@ namespace TheMaze.Logic
         public int playerAttackDamage = 35;
         public int playerSlowness = 2;
         public int playerHealth = 100;
-        public int playerStrongVisionRadius = 10;
-        public int playerWeakVisionRadius = 40;
+        public int playerStrongVisionRadius = 3;
+        public int playerWeakVisionRadius = 7;
 
         // Enemy
         public int enemySlowness = 4;
