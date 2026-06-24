@@ -12,6 +12,7 @@ namespace TheMaze.Logic
         Random random;
 
         public bool IsWon = false;
+        public bool IsLost = false;
 
         public Game(Map maze, Settings settings)
         {
@@ -24,7 +25,8 @@ namespace TheMaze.Logic
 
         void SpawnEnemies(Settings settings)
         {
-            int knightCount = maze.Width * maze.Height / settings.enemyDensityRatio;
+           
+            int knightCount = maze.Width * maze.Height * settings.enemyDensityRatio / 5500;
             for (int i = 0; i < knightCount; i++)
             {
                 Knight enemy = new Knight(maze, settings);
@@ -59,6 +61,9 @@ namespace TheMaze.Logic
 
             if (player.FoundExit(maze))
                 IsWon = true;
+
+            if (player.IsDead)
+                IsLost = true;
         }
 
         public void HandleKeyPress(HashSet<Keys> keys)
@@ -69,13 +74,13 @@ namespace TheMaze.Logic
               
             // MOVEMENT
             if (keys.Contains(Keys.W) || keys.Contains(Keys.Up))
-                player.MoveUp();
+                player.MoveUp(enemies);
             else if (keys.Contains(Keys.S) || keys.Contains(Keys.Down))
-                player.MoveDown();
+                player.MoveDown(enemies);
             else if (keys.Contains(Keys.A) || keys.Contains(Keys.Left))
-                player.MoveLeft();
+                player.MoveLeft(enemies);
             else if (keys.Contains(Keys.D) || keys.Contains(Keys.Right))
-                player.MoveRight();
+                player.MoveRight(enemies);
         }
     }
 }

@@ -36,6 +36,7 @@
             panelSettingsMenu = new Panel();
             BEnemySettings = new Button();
             panelMapSettings = new Panel();
+            BBackMap = new Button();
             TBLightFOgIntensity = new TrackBar();
             TBFloorWidth = new TrackBar();
             TBDarkFogIntensity = new TrackBar();
@@ -49,6 +50,7 @@
             LMapHeight = new Label();
             LMapWidth = new Label();
             panelEnemySettings = new Panel();
+            BBackEnemy = new Button();
             TBEnemySlowness = new TrackBar();
             TBEnemyDamage = new TrackBar();
             TBEnemyDensityRatio = new TrackBar();
@@ -59,6 +61,7 @@
             LEnemySlowness = new Label();
             panelPlayerSettings = new Panel();
             TBPlayerMaxPlayerHealth = new TrackBar();
+            BBackPlayer = new Button();
             TBPlayerWeakVisionRadius = new TrackBar();
             TBPlayerMovementSlowness = new TrackBar();
             TBPlayerStrongVisionRadius = new TrackBar();
@@ -152,6 +155,7 @@
             panelSettingsMenu.Controls.Add(panelPlayerSettings);
             panelSettingsMenu.Controls.Add(BPlayerSettings);
             panelSettingsMenu.Controls.Add(BMapSettings);
+            panelSettingsMenu.Controls.Add(BBack);
             panelSettingsMenu.Location = new Point(3, 12);
             panelSettingsMenu.Name = "panelSettingsMenu";
             panelSettingsMenu.Size = new Size(1020, 671);
@@ -160,7 +164,7 @@
             // 
             // BEnemySettings
             // 
-            BEnemySettings.Location = new Point(49, 47);
+            BEnemySettings.Location = new Point(713, 92);
             BEnemySettings.Name = "BEnemySettings";
             BEnemySettings.Size = new Size(255, 39);
             BEnemySettings.TabIndex = 6;
@@ -170,6 +174,7 @@
             // 
             // panelMapSettings
             // 
+            panelMapSettings.Controls.Add(BBackMap);
             panelMapSettings.Controls.Add(TBLightFOgIntensity);
             panelMapSettings.Controls.Add(TBFloorWidth);
             panelMapSettings.Controls.Add(TBDarkFogIntensity);
@@ -182,11 +187,22 @@
             panelMapSettings.Controls.Add(LFloorWidth);
             panelMapSettings.Controls.Add(LMapHeight);
             panelMapSettings.Controls.Add(LMapWidth);
-            panelMapSettings.Location = new Point(3, 171);
+            panelMapSettings.Location = new Point(0, 169);
             panelMapSettings.Name = "panelMapSettings";
             panelMapSettings.Size = new Size(305, 478);
             panelMapSettings.TabIndex = 7;
             panelMapSettings.Visible = false;
+            // 
+            // BBackMap
+            // 
+            BBackMap.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            BBackMap.Location = new Point(94, 379);
+            BBackMap.Name = "BBackMap";
+            BBackMap.Size = new Size(112, 34);
+            BBackMap.TabIndex = 12;
+            BBackMap.Text = "GO BACK";
+            BBackMap.UseVisualStyleBackColor = true;
+            BBackMap.Click += BBackMap_Click;
             // 
             // TBLightFOgIntensity
             // 
@@ -241,7 +257,7 @@
             TBMapWidth.Maximum = 125;
             TBMapWidth.Minimum = 10;
             TBMapWidth.Name = "TBMapWidth";
-            TBMapWidth.Size = new Size(68, 69);
+            TBMapWidth.Size = new Size(87, 69);
             TBMapWidth.TabIndex = 6;
             TBMapWidth.Value = 50;
             // 
@@ -301,6 +317,7 @@
             // 
             // panelEnemySettings
             // 
+            panelEnemySettings.Controls.Add(BBackEnemy);
             panelEnemySettings.Controls.Add(TBEnemySlowness);
             panelEnemySettings.Controls.Add(TBEnemyDamage);
             panelEnemySettings.Controls.Add(TBEnemyDensityRatio);
@@ -309,11 +326,22 @@
             panelEnemySettings.Controls.Add(LEnemyVisionRadius);
             panelEnemySettings.Controls.Add(LEnemyDamage);
             panelEnemySettings.Controls.Add(LEnemySlowness);
-            panelEnemySettings.Location = new Point(715, 171);
+            panelEnemySettings.Location = new Point(727, 174);
             panelEnemySettings.Name = "panelEnemySettings";
             panelEnemySettings.Size = new Size(290, 478);
             panelEnemySettings.TabIndex = 7;
             panelEnemySettings.Visible = false;
+            // 
+            // BBackEnemy
+            // 
+            BBackEnemy.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            BBackEnemy.Location = new Point(28, 378);
+            BBackEnemy.Name = "BBackEnemy";
+            BBackEnemy.Size = new Size(107, 35);
+            BBackEnemy.TabIndex = 8;
+            BBackEnemy.Text = "GO BACK";
+            BBackEnemy.UseVisualStyleBackColor = true;
+            BBackEnemy.Click += BBackEnemy_Click;
             // 
             // TBEnemySlowness
             // 
@@ -321,7 +349,7 @@
             TBEnemySlowness.Maximum = 8;
             TBEnemySlowness.Minimum = 1;
             TBEnemySlowness.Name = "TBEnemySlowness";
-            TBEnemySlowness.Size = new Size(42, 69);
+            TBEnemySlowness.Size = new Size(168, 69);
             TBEnemySlowness.TabIndex = 7;
             TBEnemySlowness.Value = 4;
             // 
@@ -331,23 +359,23 @@
             TBEnemyDamage.Maximum = 50;
             TBEnemyDamage.Minimum = 1;
             TBEnemyDamage.Name = "TBEnemyDamage";
-            TBEnemyDamage.Size = new Size(35, 69);
+            TBEnemyDamage.Size = new Size(42, 69);
             TBEnemyDamage.TabIndex = 6;
             TBEnemyDamage.Value = 5;
             // 
             // TBEnemyDensityRatio
             // 
             TBEnemyDensityRatio.Location = new Point(180, 354);
-            TBEnemyDensityRatio.Maximum = 600;
+            TBEnemyDensityRatio.Maximum = 100;
             TBEnemyDensityRatio.Minimum = 1;
             TBEnemyDensityRatio.Name = "TBEnemyDensityRatio";
             TBEnemyDensityRatio.Size = new Size(53, 69);
             TBEnemyDensityRatio.TabIndex = 5;
-            TBEnemyDensityRatio.Value = 200;
+            TBEnemyDensityRatio.Value = 5;
             // 
             // TBEnemyVisionRadius
             // 
-            TBEnemyVisionRadius.Location = new Point(18, 363);
+            TBEnemyVisionRadius.Location = new Point(17, 324);
             TBEnemyVisionRadius.Maximum = 20;
             TBEnemyVisionRadius.Minimum = 1;
             TBEnemyVisionRadius.Name = "TBEnemyVisionRadius";
@@ -394,6 +422,7 @@
             // panelPlayerSettings
             // 
             panelPlayerSettings.Controls.Add(TBPlayerMaxPlayerHealth);
+            panelPlayerSettings.Controls.Add(BBackPlayer);
             panelPlayerSettings.Controls.Add(TBPlayerWeakVisionRadius);
             panelPlayerSettings.Controls.Add(TBPlayerMovementSlowness);
             panelPlayerSettings.Controls.Add(TBPlayerStrongVisionRadius);
@@ -405,8 +434,7 @@
             panelPlayerSettings.Controls.Add(LPlayerHealth);
             panelPlayerSettings.Controls.Add(LPlayerAttackDamage);
             panelPlayerSettings.Controls.Add(LPlayerAttackRadius);
-            panelPlayerSettings.Controls.Add(BBack);
-            panelPlayerSettings.Location = new Point(314, 171);
+            panelPlayerSettings.Location = new Point(317, 174);
             panelPlayerSettings.Name = "panelPlayerSettings";
             panelPlayerSettings.Size = new Size(395, 478);
             panelPlayerSettings.TabIndex = 7;
@@ -421,6 +449,17 @@
             TBPlayerMaxPlayerHealth.Size = new Size(129, 69);
             TBPlayerMaxPlayerHealth.TabIndex = 15;
             TBPlayerMaxPlayerHealth.Value = 40;
+            // 
+            // BBackPlayer
+            // 
+            BBackPlayer.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            BBackPlayer.Location = new Point(243, 396);
+            BBackPlayer.Name = "BBackPlayer";
+            BBackPlayer.Size = new Size(110, 27);
+            BBackPlayer.TabIndex = 16;
+            BBackPlayer.Text = "GO BACK";
+            BBackPlayer.UseVisualStyleBackColor = true;
+            BBackPlayer.Click += BBackPlayer_Click;
             // 
             // TBPlayerWeakVisionRadius
             // 
@@ -527,7 +566,7 @@
             // 
             // BPlayerSettings
             // 
-            BPlayerSettings.Location = new Point(310, 30);
+            BPlayerSettings.Location = new Point(365, 83);
             BPlayerSettings.Name = "BPlayerSettings";
             BPlayerSettings.Size = new Size(249, 56);
             BPlayerSettings.TabIndex = 5;
@@ -537,7 +576,7 @@
             // 
             // BMapSettings
             // 
-            BMapSettings.Location = new Point(618, 65);
+            BMapSettings.Location = new Point(81, 97);
             BMapSettings.Name = "BMapSettings";
             BMapSettings.Size = new Size(112, 34);
             BMapSettings.TabIndex = 4;
@@ -630,5 +669,8 @@
         private Label LPlayerHealth;
         private Label LPlayerAttackDamage;
         private Label LPlayerAttackRadius;
+        private Button BBackMap;
+        private Button BBackEnemy;
+        private Button BBackPlayer;
     }
 }

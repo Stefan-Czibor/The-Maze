@@ -25,8 +25,8 @@ namespace TheMaze.Logic
 
         // Enemy
         public int enemySlowness = 4;
-        public int enemyDamage = 10;
+        public int enemyDamage = 2;
         public int enemyVisionRadius = 7;
-        public int enemyDensityRatio = 200;
+        public int enemyDensityRatio = 35;
     }
 }

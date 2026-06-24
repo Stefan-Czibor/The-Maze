@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO.IsolatedStorage;
 using System.Text;
 
 namespace TheMaze.Logic
@@ -14,6 +15,7 @@ namespace TheMaze.Logic
         public int StrongVisionRadius = 3;
         public int WeakVisionRadius = 8;
         public int Slowness = 2;
+        public bool IsDead = false;
 
         private int moveCounter = 0;
         private Map map;
@@ -50,7 +52,7 @@ namespace TheMaze.Logic
         }
         private void Die()
         {
-            // Kesobb foglalkozok vele
+            IsDead = true;
         }
 
         public void Attack(List<Enemy> enemies)
@@ -91,33 +93,39 @@ namespace TheMaze.Logic
             moveCounter = 0;
             return true;
         }
-        public void Move(int dx, int dy)
+        public void Move(int dx, int dy, List<Enemy> enemies)
         {
             int newX = Position.x + dx;
             int newY = Position.y + dy;
 
-            if (!map.IsWall(newX, newY))
+            if (map.IsWall(newX, newY))
+                return;
+
+            foreach(Enemy enemy in enemies)
             {
-                Position.x = newX;
-                Position.y = newY;
+                if (Pos.IsTheSame(enemy.Position, new Pos(newX, newY)))
+                    return;
             }
+
+            Position.x = newX;
+            Position.y = newY;
         }
 
-        public void MoveLeft()
+        public void MoveLeft(List<Enemy> enemies)
         {
-            Move(-1, 0);
+            Move(-1, 0, enemies);
         }
-        public void MoveRight()
+        public void MoveRight(List<Enemy> enemies)
         {
-            Move(1, 0);
+            Move(1, 0, enemies);
         }
-        public void MoveUp()
+        public void MoveUp(List<Enemy> enemies)
         {
-            Move(0, -1);
+            Move(0, -1, enemies);
         }
-        public void MoveDown()
+        public void MoveDown(List<Enemy> enemies)
         {
-            Move(0, 1);
+            Move(0, 1, enemies);
         }
     }
 }

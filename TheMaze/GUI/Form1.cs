@@ -34,6 +34,7 @@ namespace TheMaze
         {
             InitializeComponent();
             InitializeWindowSize();
+            HidePanels();
             SetState(STATE.MENU);
             InitializeGameDisplay();
             InitializeMenuButtons();
@@ -55,6 +56,9 @@ namespace TheMaze
             BSettings.TabStop = false;
             BExit.TabStop = false;
             BBack.TabStop = false;
+            BBackMap.TabStop = false;
+            BBackEnemy.TabStop = false;
+            BBackPlayer.TabStop = false;
         }
 
         private void InitializeGameDisplay()
@@ -76,6 +80,13 @@ namespace TheMaze
 
         private void InitializeCanvas()
         {
+            if (maze == null)
+                return;
+
+            // Clears memory
+            graphics?.Dispose();
+            canvas?.Dispose();
+
             Render.TILE_SIZE = Math.Min(this.ClientSize.Width / maze.Width, this.ClientSize.Height / maze.Height);
             canvas = new Bitmap(this.ClientSize.Width, this.ClientSize.Height);
             graphics = Graphics.FromImage(canvas);
@@ -143,6 +154,9 @@ namespace TheMaze
             timer = new System.Windows.Forms.Timer();
             timer.Interval = FPS;
             timer.Tick += GameLoop;
+
+            BBackEnemy.BringToFront();
+            BBackMap.BringToFront();
         }
 
         private void InitializeTrackbars()
@@ -204,13 +218,13 @@ namespace TheMaze
             switch (newState)
             {
                 case STATE.MENU:
-                    UniqueCase(true, true, true, false, false, false);
+                    UniqueCase(true, true, true, false, false);
                     break;
                 case STATE.SETTINGS:
-                    UniqueCase(false, false, false, true, false, true);
+                    UniqueCase(false, false, false, false, true);
                     break;
                 case STATE.GAME:
-                    UniqueCase(false, false, false, false, true, false);
+                    UniqueCase(false, false, false, true, false);
                     break;
                 default:
                     break;
@@ -218,14 +232,27 @@ namespace TheMaze
             state = newState;
         }
 
-        public void UniqueCase(bool start, bool settings, bool exit, bool back, bool screen, bool settingsPanel)
+        private void HidePanels()
+        {
+            panelMapSettings.Visible = false;
+            panelPlayerSettings.Visible = false;
+            panelEnemySettings.Visible = false;
+        }
+
+        public void UniqueCase(bool start, bool settings, bool exit, bool screen, bool settingsPanel)
         {
             BStart.Visible = start;
             BSettings.Visible = settings;
             BExit.Visible = exit;
-            BBack.Visible = back;
             PBGameScreen.Visible = screen;
             panelSettingsMenu.Visible = settingsPanel;
+
+            if (!settingsPanel)
+            {
+                panelMapSettings.Visible = false;
+                panelPlayerSettings.Visible = false;
+                panelEnemySettings.Visible = false;
+            }
         }
 
         private void BStart_Click(object sender, EventArgs e)
@@ -245,6 +272,7 @@ namespace TheMaze
             render.DrawEnemies(game.enemies);
             render.DrawPlayer(game.player);
             render.DrawFog(game.player);
+            render.DrawHealthBar(game.player); 
             PBGameScreen.Refresh();
         }
 
@@ -258,6 +286,13 @@ namespace TheMaze
             {
                 timer.Stop();
                 MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
+                SetState(STATE.MENU);
+            }
+
+            if (game.IsLost)
+            {
+                timer.Stop();
+                MessageBox.Show("GAME OVER\n\nYou died!\nBetter luck next time...");
                 SetState(STATE.MENU);
             }
         }
@@ -373,16 +408,86 @@ namespace TheMaze
 
         private void ShowPanel(Panel wantedPanel)
         {
-            panelEnemySettings.Visible = false;
-            panelPlayerSettings.Visible = false;
-            panelMapSettings.Visible = false;
+            HidePanels();
 
-            wantedPanel.Visible = true;
+            // Hide Buttons
+            BMapSettings.Visible = false;
+            BPlayerSettings.Visible = false;
+            BEnemySettings.Visible = false;
+            BBack.Visible = false;
 
-            wantedPanel.Size = this.ClientSize;
+            wantedPanel.Size = panelSettingsMenu.ClientSize;
             wantedPanel.Location = new Point(0, 0);
+            wantedPanel.Visible = true;
+            wantedPanel.BringToFront();
+
+            wantedPanel.PerformLayout();
+            Application.DoEvents();
+
+            if (wantedPanel == panelMapSettings)
+            {
+                Label[] labels = { LMapWidth, LMapHeight, LFloorWidth, LWallThickness, LDarkFogIntensity, LLightFogIntensity };
+                TrackBar[] trackBars = { TBMapWidth, TBMapHeight, TBFloorWidth, TBWallThickness, TBDarkFogIntensity, TBLightFOgIntensity };
+                PanelLayout(panelMapSettings, labels, trackBars, BBackMap);
+            }
+            else if (wantedPanel == panelPlayerSettings)
+            {
+                Label[] labels = { LPlayerAttackRadius, LPlayerAttackDamage, LPlayerSlowness, LPlayerHealth, LPlayerStrongVisionRadius, LPlayerWeakVisionRadius };
+                TrackBar[] trackBars = { TBPlayerAttackRadius, TBPlayerAttackDamage, TBPlayerMovementSlowness, TBPlayerMaxPlayerHealth, TBPlayerStrongVisionRadius, TBPlayerWeakVisionRadius };
+                PanelLayout(panelPlayerSettings, labels, trackBars, BBackPlayer);
+            }
+            else if (wantedPanel == panelEnemySettings)
+            {
+                Label[] labels = { LEnemySlowness, LEnemyDamage, LEnemyVisionRadius, LEnemyDensityRatio };
+                TrackBar[] trackBars = { TBEnemySlowness, TBEnemyDamage, TBEnemyVisionRadius, TBEnemyDensityRatio };
+                PanelLayout(panelEnemySettings, labels, trackBars, BBackEnemy);
+            }
         }
 
+        private void PanelLayout(Panel panel, Label[] labels, TrackBar[] trackbars, Button backButton)
+        {
+            int itemCount = labels.Length;
+
+            int rows = (itemCount + 1) / 2;
+            int paddingX = (int)(panel.Width * 0.05f);
+            int paddingY = (int)(panel.Height * 0.1f);
+
+            int usableHeight = (int)(panel.Height * 0.75f) - paddingY;
+            int usableWidth = panel.Width - (2 * paddingX);
+
+            int columnWidth = (int)(usableWidth * 0.45f);
+            int gapX = usableWidth - (2 * columnWidth);
+
+            int rowHeight = rows > 0 ? (usableHeight / rows) : 50;
+            int fontSize = this.ClientSize.Width / FONT_WIDTH_RATIO;
+
+            // Arrange trackbars and labels
+            for (int i = 0; i < itemCount; i++)
+            {
+                int columnIndex = i % 2;
+                int rowIndex = i / 2;
+
+                int currentX = paddingX + columnIndex * (columnWidth + gapX);
+                int currentY = paddingY + rowIndex * rowHeight;
+
+                labels[i].AutoSize = true;
+                labels[i].Left = currentX;
+                labels[i].Top = currentY;
+
+                trackbars[i].Width = columnWidth;
+                trackbars[i].Height = rowHeight / 2;
+                trackbars[i].Left = currentX;
+                trackbars[i].Top = labels[i].Bottom + (int)(rowHeight * 0.05f);
+            }
+
+            backButton.Width = this.ClientSize.Width / BUTTON_WIDTH_RATIO;
+            backButton.Height = this.ClientSize.Height / BUTTON_HEIGHT_RATIO;
+            backButton.Font = new Font("Comic Sans MS", fontSize);
+            backButton.Left = panel.Width - backButton.Width - 20;
+            backButton.Top = panel.Height - backButton.Height - 20;
+            backButton.Visible = true;
+            backButton.BringToFront();
+        }
         private void BMapSettings_Click(object sender, EventArgs e)
         {
             ShowPanel(panelMapSettings);
@@ -414,5 +519,35 @@ namespace TheMaze
             TBPlayerWeakVisionRadius.Value = settings.playerWeakVisionRadius;
         }
 
+        private void BackToSettingsMenu()
+        {
+            HidePanels();
+
+            // The settings options are visible again
+            BMapSettings.Visible = true;
+            BPlayerSettings.Visible = true;
+            BEnemySettings.Visible = true;
+            BBack.Visible = true;
+
+            BMapSettings.BringToFront();
+            BPlayerSettings.BringToFront();
+            BEnemySettings.BringToFront();
+            BBack.BringToFront();
+        }
+
+        private void BBackMap_Click(object sender, EventArgs e)
+        {
+            BackToSettingsMenu();
+        }
+
+        private void BBackPlayer_Click(object sender, EventArgs e)
+        {
+            BackToSettingsMenu();
+        }
+
+        private void BBackEnemy_Click(object sender, EventArgs e)
+        {
+            BackToSettingsMenu();
+        }
     }
 }

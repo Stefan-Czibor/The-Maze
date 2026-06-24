@@ -164,6 +164,27 @@ namespace TheMaze.GUI
                 (int)(TILE_SIZE * ((float)player.CurrentHealth / player.MaxHealth)), TILE_SIZE / 4);
         }
 
+        public void DrawHealthBar(Player player)
+        {
+            int barWidth = (int)(graphics.VisibleClipBounds.Width * 0.2f);
+            int barHeight = (int)(graphics.VisibleClipBounds.Height * 0.04f);
+
+            // margins from the edges
+            int barX = (int)(graphics.VisibleClipBounds.Width * 0.02f);
+            int barY = (int)(graphics.VisibleClipBounds.Height * 0.02f);
+
+            int currentWidth = (int)(barWidth * ((float)player.CurrentHealth / player.MaxHealth));
+
+            // red background
+            graphics.FillRectangle(Brushes.OrangeRed, barX, barY, barWidth, barHeight);
+            
+            // green actual current health
+            graphics.FillRectangle(Brushes.LawnGreen, barX, barY, currentWidth, barHeight);
+
+            // outline the health bar
+            graphics.DrawRectangle(Pens.Black, barX, barY, barWidth, barHeight);
+        }
+
         public void DrawEnemies(List<Enemy> enemies)
         {
             int offsetX = (int)(graphics.VisibleClipBounds.Width - (maze.Width * TILE_SIZE)) / 2;
