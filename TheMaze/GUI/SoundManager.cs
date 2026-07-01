@@ -5,12 +5,12 @@ using System.Text;
 
 namespace TheMaze.GUI
 {
-    internal class SoundPlayer
+    internal class SoundManager
     {
         // pl soundPaths["hit1"] = "assets/Sounds/Hit/hit1.wav"
         private Dictionary<string, string> soundPaths = new Dictionary<string, string>();
 
-        public SoundPlayer(string soundPath)
+        public SoundManager(string soundPath)
         {
             //insert each wave file to the soundPaths
             foreach (string file in Directory.GetFiles(soundPath, "*.*"))

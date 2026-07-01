@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TheMaze.GUI;
 
 namespace TheMaze.Logic
 {
@@ -13,6 +14,8 @@ namespace TheMaze.Logic
 
         public bool IsWon = false;
         public bool IsLost = false;
+
+        public SoundManager soundPlayer;
 
         public Game(Map maze, Settings settings)
         {
@@ -51,7 +54,10 @@ namespace TheMaze.Logic
 
         public void Update()
         {
+            int healthBefore = player.CurrentHealth;
             player.Update();
+            if (player.CurrentHealth < healthBefore)
+                soundPlayer.Play("hit2");
 
             foreach (Enemy enemy in enemies)
             {
@@ -81,6 +87,8 @@ namespace TheMaze.Logic
                 player.MoveLeft(enemies);
             else if (keys.Contains(Keys.D) || keys.Contains(Keys.Right))
                 player.MoveRight(enemies);
+
+            soundPlayer.Play("Steps");
         }
     }
 }

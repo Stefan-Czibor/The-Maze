@@ -32,14 +32,14 @@ namespace TheMaze
         public HashSet<Keys> pressedKeys = new HashSet<Keys>();
 
         private MusicPlayer menuMusic;
+        private MusicPlayer gameMusic;
+        private SoundPlayer soundPlayer;
 
         public Form1()
         {
-            menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
-            menuMusic.Play();
-
             InitializeComponent();
             InitializeWindowSize();
+            InitializeAudio();
             HidePanels();
             SetState(STATE.MENU);
             InitializeGameDisplay();
@@ -54,6 +54,14 @@ namespace TheMaze
             previousSize = this.ClientSize;
             this.DoubleBuffered = true;
             previousWindowState = this.WindowState;
+        }
+
+        private void InitializeAudio()
+        {
+            menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
+            gameMusic = new MusicPlayer("assets/Audio/Music/InGameMusic/");
+            soundPlayer = new SoundPlayer("assets/Audio/Sounds/");
+            menuMusic.Play();
         }
 
         private void BlockFocusFromMenu()
@@ -225,6 +233,8 @@ namespace TheMaze
             {
                 case STATE.MENU:
                     UniqueCase(true, true, true, false, false);
+                    gameMusic?.Stop();
+                    menuMusic?.Play();
                     break;
                 case STATE.SETTINGS:
                     UniqueCase(false, false, false, false, true);
@@ -264,6 +274,8 @@ namespace TheMaze
         private void BStart_Click(object sender, EventArgs e)
         {
             timer.Stop();
+            menuMusic.Stop();
+            gameMusic.Play();
             maze = new Map(settings.mapWidth, settings.mapHeight, settings.floorWidth, settings.wallThickness);
             SetState(STATE.GAME);
             game = new Game(maze, settings);
@@ -292,6 +304,8 @@ namespace TheMaze
             {
                 timer.Stop();
                 MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
+                soundPlayer.Play("VictoryMusic");
+                gameMusic.Stop();
                 SetState(STATE.MENU);
             }
 
