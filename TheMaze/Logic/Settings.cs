@@ -12,7 +12,7 @@ namespace TheMaze.Logic
         public int mapHeight = 50;
         public int floorWidth = 4;
         public int wallThickness = 2;
-        public int darkFogIntensity = 240;
+        public int darkFogIntensity = 0;//240;
         public int lightFogIntensity = 120;
 
         // Player
@@ -27,6 +27,6 @@ namespace TheMaze.Logic
         public int enemySlowness = 4;
         public int enemyDamage = 2;
         public int enemyVisionRadius = 7;
-        public int enemyDensityRatio = 35;
+        public int enemyDensityRatio = 40;
     }
 }

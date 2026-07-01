@@ -1,4 +1,5 @@
 using System.Drawing.Text;
+using System.Media;
 using TheMaze.GUI;
 using TheMaze.Logic;
 using static System.Windows.Forms.AxHost;
@@ -30,8 +31,13 @@ namespace TheMaze
 
         public HashSet<Keys> pressedKeys = new HashSet<Keys>();
 
+        private MusicPlayer menuMusic;
+
         public Form1()
         {
+            menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
+            menuMusic.Play();
+
             InitializeComponent();
             InitializeWindowSize();
             HidePanels();

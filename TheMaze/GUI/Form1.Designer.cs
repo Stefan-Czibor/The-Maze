@@ -370,8 +370,8 @@
             TBEnemyDensityRatio.Minimum = 1;
             TBEnemyDensityRatio.Name = "TBEnemyDensityRatio";
             TBEnemyDensityRatio.Size = new Size(53, 69);
-            TBEnemyDensityRatio.TabIndex = 5;
-            TBEnemyDensityRatio.Value = 5;
+            TBEnemyDensityRatio.TabIndex = 40;
+            TBEnemyDensityRatio.Value = 40;
             // 
             // TBEnemyVisionRadius
             // 
