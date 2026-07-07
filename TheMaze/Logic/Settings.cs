@@ -7,6 +7,8 @@ namespace TheMaze.Logic
 {
     internal class Settings
     {
+        // Default values for the game
+
         // Map
         public int mapWidth = 50;
         public int mapHeight = 50;
