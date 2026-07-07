@@ -14,8 +14,8 @@ namespace TheMaze.Logic
         public int mapHeight = 50;
         public int floorWidth = 4;
         public int wallThickness = 2;
-        public int darkFogIntensity = 240;
-        public int lightFogIntensity = 120;
+        public int darkFogIntensity = 220;
+        public int lightFogIntensity = 150;
 
         // Player
         public int playerAttackRadius = 4;

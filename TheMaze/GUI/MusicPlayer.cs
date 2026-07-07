@@ -9,6 +9,7 @@ namespace TheMaze.GUI
         private WaveOutEvent waveOut;                           // sends the analog data to the pc speaker
         private int currentTrackIndex = 0;
         private Random random = new Random();
+        public bool IsPlaying => waveOut != null && waveOut.PlaybackState == PlaybackState.Playing;
 
         public MusicPlayer(string folderOrFilePath)
         {

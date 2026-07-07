@@ -47,11 +47,14 @@ namespace TheMaze
 
             BlockFocusFromMenu();
 
-            this.KeyPreview = true;
-            widthToHeightRatio = (float)this.ClientSize.Width / this.ClientSize.Height;
-            previousSize = this.ClientSize;
-            this.DoubleBuffered = true;
-            previousWindowState = this.WindowState;
+            KeyPreview = true;      // for smoother key press handling
+
+            // needed for future window resizing
+            widthToHeightRatio = (float)ClientSize.Width / ClientSize.Height;
+            previousSize = ClientSize;
+
+            DoubleBuffered = true;  // for smoother picture rendering
+            previousWindowState = WindowState;
         }
 
         private void InitializeAudio()
@@ -65,6 +68,8 @@ namespace TheMaze
 
         private void BlockFocusFromMenu()
         {
+            // won't be able to access the menu after
+            // game started with the help of the TAB
             BStart.TabStop = false;
             BSettings.TabStop = false;
             BExit.TabStop = false;
@@ -76,8 +81,7 @@ namespace TheMaze
 
         private void InitializeGameDisplay()
         {
-            PBGameScreen.SizeMode = PictureBoxSizeMode.Normal;
-            PBGameScreen.Dock = DockStyle.Fill;
+            PBGameScreen.Dock = DockStyle.Fill;     // When resizin the window the picture is also resizing
             PBGameScreen.BackColor = Color.Black;
         }
 
@@ -87,21 +91,18 @@ namespace TheMaze
             int screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
             int screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
             // Size of the Game window
-            this.ClientSize = new Size(screenWidth / 2, screenHeight / 2);
-            this.WindowState = FormWindowState.Normal;
+            ClientSize = new Size(screenWidth / 2, screenHeight / 2);
+            WindowState = FormWindowState.Normal;
         }
 
         private void InitializeCanvas()
         {
-            if (maze == null)
-                return;
-
             // Clears memory
             graphics?.Dispose();
             canvas?.Dispose();
 
-            Render.TILE_SIZE = Math.Min(this.ClientSize.Width / maze.Width, this.ClientSize.Height / maze.Height);
-            canvas = new Bitmap(this.ClientSize.Width, this.ClientSize.Height);
+            Render.TILE_SIZE = Math.Min(ClientSize.Width / maze.Width, ClientSize.Height / maze.Height);
+            canvas = new Bitmap(ClientSize.Width, ClientSize.Height);
             graphics = Graphics.FromImage(canvas);
             PBGameScreen.Image = canvas;
             render = new Render(maze, graphics, settings);
@@ -109,26 +110,28 @@ namespace TheMaze
 
         private void InitializeMenuButtons()
         {
+            // Visual alignment of the Menu
+
             //settings menu
-            panelSettingsMenu.Size = this.ClientSize;
+            panelSettingsMenu.Size = ClientSize;    // as big as the window and starts in the top-left corner
             panelSettingsMenu.Location = new Point(0, 0);
 
             // MAIN MENU buttons
             Button[] buttons = { BStart, BSettings, BExit };
             int buttonCount = buttons.Length;
 
-            int buttonWidth = this.ClientSize.Width / BUTTON_WIDTH_RATIO;
-            int buttonHeight = this.ClientSize.Height / BUTTON_HEIGHT_RATIO;
-            int centerX = (this.ClientSize.Width - buttonWidth) / 2;
-            int fontSize = this.ClientSize.Width / FONT_WIDTH_RATIO;
-            int indentBetweenButtons = (this.ClientSize.Height - buttonCount * 2 * buttonHeight) / (buttonCount * 2);
+            int buttonWidth = ClientSize.Width / BUTTON_WIDTH_RATIO;
+            int buttonHeight = ClientSize.Height / BUTTON_HEIGHT_RATIO;
+            int centerX = (ClientSize.Width - buttonWidth) / 2;
+            int fontSize = ClientSize.Width / FONT_WIDTH_RATIO;
+            int indentBetweenButtons = (ClientSize.Height - buttonCount * 2 * buttonHeight) / (buttonCount * 2);
 
             for (int i = 0; i < buttonCount; i++)
             {
                 buttons[i].Width = buttonWidth;
                 buttons[i].Height = buttonHeight;
                 buttons[i].Left = centerX;
-                buttons[i].Top = this.ClientSize.Height / (buttonCount + 1) + i * (buttonHeight + indentBetweenButtons);
+                buttons[i].Top = ClientSize.Height / (buttonCount + 1) + i * (buttonHeight + indentBetweenButtons);
                 buttons[i].Font = new Font("Comic Sans MS", fontSize);
             }
 
@@ -166,8 +169,9 @@ namespace TheMaze
         {
             timer = new System.Windows.Forms.Timer();
             timer.Interval = FPS;
-            timer.Tick += GameLoop;
+            timer.Tick += GameLoop; // at every single tick we call the GameLoop method
 
+            // Go Back button visible
             BBackEnemy.BringToFront();
             BBackMap.BringToFront();
         }
@@ -235,7 +239,8 @@ namespace TheMaze
                     gameMusic?.Stop();
                     victoryMusic?.Stop();
                     loseMusic?.Stop();
-                    menuMusic.Play();
+                    if (!menuMusic.IsPlaying)
+                        menuMusic.Play();
                     break;
                 case STATE.SETTINGS:
                     UniqueCase(false, false, false, false, true);
@@ -274,6 +279,7 @@ namespace TheMaze
 
         private void BStart_Click(object sender, EventArgs e)
         {
+            // Let the maze generate and start the game play
             timer.Stop();
             menuMusic.Stop();
             gameMusic.Restart();
@@ -282,7 +288,7 @@ namespace TheMaze
             game = new Game(maze, settings);
             InitializeCanvas();
             timer.Start();
-            this.Focus();
+            Focus();    // Sets focus on canvas
         }
 
         private void DrawGame()
@@ -291,7 +297,7 @@ namespace TheMaze
             render.DrawEnemies(game.enemies);
             render.DrawPlayer(game.player);
             render.DrawFog(game.player);
-            render.DrawHealthBar(game.player); 
+            render.DrawHealthBar(game.player);
             PBGameScreen.Refresh();
         }
 
@@ -315,7 +321,7 @@ namespace TheMaze
                 timer.Stop();
                 gameMusic.Stop();
                 loseMusic.Play();
-                MessageBox.Show("GAME OVER\n\nYou died!\nBetter luck next time...");
+                MessageBox.Show("\t\tGAME OVER\t\n\n\t\t   You died!\t\n\n\t\tBetter luck next time...\t\t");
                 SetState(STATE.MENU);
             }
         }
@@ -323,42 +329,44 @@ namespace TheMaze
         private void HandleResizingWithMouse()
         {
             // The resizement is horizontal
-            if (this.ClientSize.Width != previousSize.Width)
+            if (ClientSize.Width != previousSize.Width)
             {
-                int newWidth = this.ClientSize.Width;
+                int newWidth = ClientSize.Width;
                 int newHeight = (int)(newWidth / widthToHeightRatio);
-                this.ClientSize = new Size(newWidth, newHeight);
+                ClientSize = new Size(newWidth, newHeight);
             }
             // The resizement is vertical
-            else if (this.ClientSize.Height != previousSize.Height)
+            else if (ClientSize.Height != previousSize.Height)
             {
-                int newHeight = this.ClientSize.Height;
+                int newHeight = ClientSize.Height;
                 int newWidth = (int)(newHeight * widthToHeightRatio);
-                this.ClientSize = new Size(newWidth, newHeight);
+                ClientSize = new Size(newWidth, newHeight);
             }
-            previousSize = this.ClientSize;
+            previousSize = ClientSize;
         }
 
         private void HandleResize()
         {
+            // the - button was pressed
             if (ClientSize.Width == 0 || ClientSize.Height == 0)
                 return;
 
             HandleResizingWithMouse();
-            InitializeMenuButtons();
+            InitializeMenuButtons();    // Must recalcuate positions of buttons
 
+            // if the game is going on ~ we aren't in the menu
             if (render != null && game != null)
             {
-                InitializeCanvas();
-                render.DrawScreen(game.player);
+                InitializeCanvas();             // new canvas
+                render.DrawScreen(game.player); // redraw
                 PBGameScreen.Refresh();
             }
         }
 
         // Used at resizement by cursor
-        protected override void OnResizeEnd(EventArgs e)
+        protected override void OnResizeEnd(EventArgs e)    // when user completed the resizement
         {
-            base.OnResizeEnd(e);
+            base.OnResizeEnd(e);        // .Net's original OnResizeEnd method
             HandleResize();
         }
 
@@ -366,9 +374,9 @@ namespace TheMaze
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
-            if (this.WindowState != previousWindowState)
+            if (WindowState != previousWindowState)
             {
-                previousWindowState = this.WindowState;
+                previousWindowState = WindowState;
                 HandleResize();
             }
         }
@@ -386,7 +394,7 @@ namespace TheMaze
                 timer.Stop();
                 DialogResult result = MessageBox.Show("Are you sure you want to quit?\n" +
                     "Your progress will be lost.",
-                    "Only losers quit...",
+                    "Never give up!",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
@@ -444,9 +452,7 @@ namespace TheMaze
             wantedPanel.Visible = true;
             wantedPanel.BringToFront();
 
-            wantedPanel.PerformLayout();
-            Application.DoEvents();
-
+            // Shows the wanted panel's elements
             if (wantedPanel == panelMapSettings)
             {
                 Label[] labels = { LMapWidth, LMapHeight, LFloorWidth, LWallThickness, LDarkFogIntensity, LLightFogIntensity };
@@ -481,8 +487,8 @@ namespace TheMaze
             int columnWidth = (int)(usableWidth * 0.45f);
             int gapX = usableWidth - (2 * columnWidth);
 
-            int rowHeight = rows > 0 ? (usableHeight / rows) : 50;
-            int fontSize = this.ClientSize.Width / FONT_WIDTH_RATIO;
+            int rowHeight = usableHeight / rows;
+            int fontSize = ClientSize.Width / FONT_WIDTH_RATIO;
 
             // Arrange trackbars and labels
             for (int i = 0; i < itemCount; i++)
@@ -503,8 +509,8 @@ namespace TheMaze
                 trackbars[i].Top = labels[i].Bottom + (int)(rowHeight * 0.05f);
             }
 
-            backButton.Width = this.ClientSize.Width / BUTTON_WIDTH_RATIO;
-            backButton.Height = this.ClientSize.Height / BUTTON_HEIGHT_RATIO;
+            backButton.Width = ClientSize.Width / BUTTON_WIDTH_RATIO;
+            backButton.Height = ClientSize.Height / BUTTON_HEIGHT_RATIO;
             backButton.Font = new Font("Comic Sans MS", fontSize);
             backButton.Left = panel.Width - backButton.Width - 20;
             backButton.Top = panel.Height - backButton.Height - 20;
