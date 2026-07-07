@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace TheMaze.Logic
 {
@@ -23,15 +21,23 @@ namespace TheMaze.Logic
             Array.Clear(visible, 0, visible.Length);
             visible[playerPos.x, playerPos.y] = true;
 
-            for (int x = 0; x < map.Width; x++)
+            // the radius around the player
+            int startX = playerPos.x - sightRadius;
+            int endX = playerPos.x + sightRadius;
+            int startY = playerPos.y - sightRadius;
+            int endY = playerPos.y + sightRadius;
+
+
+            for (int x = startX; x <= endX; x++)
             {
-                for (int y = 0; y < map.Height; y++)
+                for (int y = startY; y < endY; y++)
                 {
                     double distanceFromPlayer = Math.Sqrt(
                         (x - playerPos.x) * (x - playerPos.x) +
                         (y - playerPos.y) * (y - playerPos.y)
                         );
 
+                    // too far away
                     if (distanceFromPlayer > sightRadius) continue;
 
                     // Check if there is a line without obstacles between the block and the player
@@ -52,8 +58,17 @@ namespace TheMaze.Logic
             int x = x_0;
             int y = y_0;
             // determines which direction it has to go
-            int stepX = x_0 < x_1 ? 1 : -1;
-            int stepY = y_0 < y_1 ? 1 : -1;
+            int stepX;
+            int stepY;
+
+            if (x_0 < x_1)
+                stepX = 1;
+            else stepX = -1;
+
+            if (y_0 < y_1)
+                stepY = 1;
+            else stepY = -1;
+
             int error = dx - dy;
 
             while (true)
