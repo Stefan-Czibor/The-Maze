@@ -13,7 +13,7 @@ namespace TheMaze.Logic
 
         private int[] dx = { -1, 1, 0, 0 };
         private int[] dy = { 0, 0, 1, -1 };
-        private int moveCounter;
+        private int moveCounter;    // enemy can move only if this is big enough
 
         public Pos Position;
         public int CurrentHealth;
@@ -22,7 +22,7 @@ namespace TheMaze.Logic
         public int SightRadius;
         public int AttackRadius;
 
-        public bool isAlive => CurrentHealth > 0;
+        public bool isAlive => CurrentHealth > 0;   // true if health is positive
 
         public Enemy(Map map, int speed, int damage, int sightRadius, int attackRadius)
         {
@@ -59,6 +59,7 @@ namespace TheMaze.Logic
 
             if (IsInRadius(player, SightRadius))
                 Chase(player, enemies);
+            // enemy too far away
             else
                 WanderAround(enemies);
         }
@@ -72,10 +73,7 @@ namespace TheMaze.Logic
             }
 
             Pos step = BFS(map, Position, player.Position);
-            if (step != null)
-                Move(step, enemies);
-            else
-                return;
+            Move(step, enemies);
         }
 
         public virtual void Move(Pos newPosition, List<Enemy> enemies)
@@ -83,9 +81,10 @@ namespace TheMaze.Logic
             if (map.IsWall(newPosition))
                 return;
 
+            // Checks if the new pos is occupied by another enemy
             foreach (Enemy enemy in enemies)
             {
-                if (this == enemy)
+                if (this == enemy) // the enemy checks itself
                     continue;
 
                 if (Pos.IsTheSame(enemy.Position, newPosition))
@@ -96,10 +95,11 @@ namespace TheMaze.Logic
         }
         private void Die()
         {
-
+            // Add some sound-visual effect
         }
         public virtual void WanderAround(List<Enemy> enemies)
         {
+            // pick a random position that is reachable from where the enemy is
             int newDirectionIndex = random.Next(DIRECTION_COUNT);
             int newX = Position.x + dx[newDirectionIndex];
             int newY = Position.y + dy[newDirectionIndex];
@@ -115,11 +115,14 @@ namespace TheMaze.Logic
 
         private static Pos BacktrackFirstStep(Pos[,] predecessor, Pos start, Pos end)
         {
+            // The shortest path is calculated by the BFS() and
+            // here we pick the first step in the shortest path
             Pos current = end;
             Pos previous = end;
 
             while (!Pos.IsTheSame(start, current))
             {
+                // all the way from the last step we backtrack to the first step
                 previous = current;
                 current = predecessor[current.x, current.y];
             }
@@ -142,15 +145,17 @@ namespace TheMaze.Logic
             {
                 var current = queue.Dequeue();
 
+                // found the player
                 if (Pos.IsTheSame(current, end))
                     return BacktrackFirstStep(predecessor, start, end);
 
-                for (int i = 0; i < Enemy.DIRECTION_COUNT; i++)
+                for (int i = 0; i < DIRECTION_COUNT; i++)
                 {
                     int newX = current.x + dx[i];
                     int newY = current.y + dy[i];
                     Pos newPos = new Pos(newX, newY);
 
+                    // the unpleasent situations 
                     if (map.IsWall(newX, newY))
                         continue;
 
