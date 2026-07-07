@@ -1,8 +1,5 @@
-using System.Drawing.Text;
-using System.Media;
 using TheMaze.GUI;
 using TheMaze.Logic;
-using static System.Windows.Forms.AxHost;
 
 namespace TheMaze
 {
@@ -33,7 +30,6 @@ namespace TheMaze
 
         private MusicPlayer menuMusic;
         private MusicPlayer gameMusic;
-        private SoundPlayer soundPlayer;
 
         public Form1()
         {
@@ -60,7 +56,6 @@ namespace TheMaze
         {
             menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
             gameMusic = new MusicPlayer("assets/Audio/Music/InGameMusic/");
-            soundPlayer = new SoundPlayer("assets/Audio/Sounds/");
             menuMusic.Play();
         }
 
@@ -304,8 +299,8 @@ namespace TheMaze
             {
                 timer.Stop();
                 MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
-                soundPlayer.Play("VictoryMusic");
                 gameMusic.Stop();
+
                 SetState(STATE.MENU);
             }
 
