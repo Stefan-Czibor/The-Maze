@@ -30,6 +30,8 @@ namespace TheMaze
 
         private MusicPlayer menuMusic;
         private MusicPlayer gameMusic;
+        private MusicPlayer victoryMusic;
+        private MusicPlayer loseMusic;
 
         public Form1()
         {
@@ -56,6 +58,8 @@ namespace TheMaze
         {
             menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
             gameMusic = new MusicPlayer("assets/Audio/Music/InGameMusic/");
+            victoryMusic = new MusicPlayer("assets/Audio/Sounds/Victory.wav");
+            loseMusic = new MusicPlayer("assets/Audio/Music/GameOver.wav");
             menuMusic.Play();
         }
 
@@ -229,7 +233,9 @@ namespace TheMaze
                 case STATE.MENU:
                     UniqueCase(true, true, true, false, false);
                     gameMusic?.Stop();
-                    menuMusic?.Play();
+                    victoryMusic?.Stop();
+                    loseMusic?.Stop();
+                    menuMusic.Play();
                     break;
                 case STATE.SETTINGS:
                     UniqueCase(false, false, false, false, true);
@@ -270,7 +276,7 @@ namespace TheMaze
         {
             timer.Stop();
             menuMusic.Stop();
-            gameMusic.Play();
+            gameMusic.Restart();
             maze = new Map(settings.mapWidth, settings.mapHeight, settings.floorWidth, settings.wallThickness);
             SetState(STATE.GAME);
             game = new Game(maze, settings);
@@ -298,15 +304,17 @@ namespace TheMaze
             if (game.IsWon)
             {
                 timer.Stop();
-                MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
                 gameMusic.Stop();
-
+                victoryMusic.Play();
+                MessageBox.Show("\tCONGRATULATION!\t\n\n\tYou made it out alive\t\n\t\tfrom:\t\n\n\tTHE AMAZING MAZE\t");
                 SetState(STATE.MENU);
             }
 
             if (game.IsLost)
             {
                 timer.Stop();
+                gameMusic.Stop();
+                loseMusic.Play();
                 MessageBox.Show("GAME OVER\n\nYou died!\nBetter luck next time...");
                 SetState(STATE.MENU);
             }

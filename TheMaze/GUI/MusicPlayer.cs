@@ -75,6 +75,14 @@ namespace TheMaze.GUI
             }
         }
 
+        public void Restart()
+        {
+            Stop();
+            ShuffleTracks();
+            currentTrackIndex = 0;
+            Play();
+        }
+
         private void ShuffleTracks()
         {
             for (int i = tracks.Count - 1; i > 0; i--)

@@ -27,7 +27,7 @@ namespace TheMaze.Logic
         void SpawnEnemies(Settings settings)
         {
            
-            int knightCount = (int)(maze.Width * maze.Height * settings.enemyDensityRatio * 0.00025);
+            int knightCount = (int)(maze.Width * maze.Height * settings.enemyDensityRatio * 0.00015);
             for (int i = 0; i < knightCount; i++)
             {
                 Knight enemy = new Knight(maze, settings);

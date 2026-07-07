@@ -356,8 +356,7 @@
             // TBEnemyDamage
             // 
             TBEnemyDamage.Location = new Point(191, 59);
-            TBEnemyDamage.Maximum = 50;
-            TBEnemyDamage.Minimum = 1;
+            TBEnemyDamage.Maximum = 20;
             TBEnemyDamage.Name = "TBEnemyDamage";
             TBEnemyDamage.Size = new Size(42, 69);
             TBEnemyDamage.TabIndex = 6;
