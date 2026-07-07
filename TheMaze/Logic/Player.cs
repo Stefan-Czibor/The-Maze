@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO.IsolatedStorage;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace TheMaze.Logic
 {
@@ -9,15 +6,15 @@ namespace TheMaze.Logic
     {
         private const int ATTACK_EFFECT_TIME = 5;
 
-        public int MaxHealth = 100;
-        public int AttackDamage = 35;
-        public int AttackRadius = 4;
-        public int StrongVisionRadius = 3;
-        public int WeakVisionRadius = 8;
-        public int Slowness = 2;
+        public int MaxHealth;
+        public int AttackDamage;
+        public int AttackRadius;
+        public int StrongVisionRadius;
+        public int WeakVisionRadius;
+        public int Slowness;
         public bool IsDead = false;
 
-        private int moveCounter = 0;
+        private int moveCounter = 0;    // if big enough player can move
         private Map map;
         public SightLogic pov;
 
@@ -52,6 +49,7 @@ namespace TheMaze.Logic
         }
         private void Die()
         {
+            // Add animation and sound effect
             IsDead = true;
         }
 
@@ -59,22 +57,26 @@ namespace TheMaze.Logic
         {
             foreach (Enemy enemy in enemies)
             {
-                if (enemy.IsInRadius(this, AttackRadius))
+                if (enemy.IsInRadius(this, AttackRadius))       // this == player
                     enemy.TakeDamage(AttackDamage);
             }
 
+            // for the attack animation in the render
             isAttacking = true;
             attackTimer = ATTACK_EFFECT_TIME;
         }
 
         public void Update()
         {
+            // animation still lasts
             if (isAttacking && attackTimer > 0)
                 attackTimer--;
 
+            // animation ended
             if (attackTimer == 0)
                 isAttacking = false;
 
+            // player sees well only near himself
             pov.WhatIsVisibleFromHere(Position);
         }
 
@@ -87,9 +89,12 @@ namespace TheMaze.Logic
         public bool CanMove()
         {
             moveCounter++;
+
+            // didn't built up enough momentum yet
             if (moveCounter < Slowness)
                 return false;
 
+            // enough momentum was built up
             moveCounter = 0;
             return true;
         }
@@ -98,15 +103,18 @@ namespace TheMaze.Logic
             int newX = Position.x + dx;
             int newY = Position.y + dy;
 
+            // can't move through walls
             if (map.IsWall(newX, newY))
                 return;
 
-            foreach(Enemy enemy in enemies)
+            // can't move through enemies
+            foreach (Enemy enemy in enemies)
             {
                 if (Pos.IsTheSame(enemy.Position, new Pos(newX, newY)))
                     return;
             }
 
+            // make the move
             Position.x = newX;
             Position.y = newY;
         }
