@@ -8,8 +8,10 @@ namespace TheMaze.Logic
     {
         private const int KNIGHT_ATTACK_RADIUS = 1;
         private Settings settings;
-        public Knight(Map map, Settings settings) 
-            : base(map, settings.enemySlowness, settings.enemyDamage, 
+
+        // we call the Enemy's constructor with the knight's variables
+        public Knight(Map map, Settings settings)
+            : base(map, settings.enemySlowness, settings.enemyDamage,
                   settings.enemyVisionRadius, KNIGHT_ATTACK_RADIUS)
         {
             this.settings = settings;
