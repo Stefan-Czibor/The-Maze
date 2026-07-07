@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Numerics;
-using System.Security.Cryptography.Xml;
-using System.Text;
 
 namespace TheMaze.Logic
 {
@@ -86,7 +83,7 @@ namespace TheMaze.Logic
             if (map.IsWall(newPosition))
                 return;
 
-            foreach (Enemy enemy in enemies) 
+            foreach (Enemy enemy in enemies)
             {
                 if (this == enemy)
                     continue;

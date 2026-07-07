@@ -4,9 +4,9 @@ namespace TheMaze.GUI
 {
     internal class MusicPlayer
     {
-        private List<string> tracks = new List<string>();
-        private AudioFileReader audioFile;
-        private WaveOutEvent waveOut;
+        private List<string> tracks = new List<string>();       // paths to each file
+        private AudioFileReader audioFile;                      // opens and reads the file
+        private WaveOutEvent waveOut;                           // sends the analog data to the pc speaker
         private int currentTrackIndex = 0;
         private Random random = new Random();
 
@@ -18,7 +18,7 @@ namespace TheMaze.GUI
             // It's a directory
             else if (Directory.Exists(folderOrFilePath))
             {
-                tracks.AddRange(Directory.GetFiles(folderOrFilePath, "*.*"));
+                tracks.AddRange(Directory.GetFiles(folderOrFilePath, "*.wav")); // all wav files ...wildcard
                 ShuffleTracks();
             }
         }
@@ -29,7 +29,7 @@ namespace TheMaze.GUI
             if (tracks.Count == 0)
                 return;
 
-            // in casemusic would be playin we stop it
+            // in case music would be playin we stop it
             Stop();
 
             try
@@ -42,13 +42,14 @@ namespace TheMaze.GUI
                 waveOut.PlaybackStopped += OnTrackFinished;
                 waveOut.Play(); // we need this so the first music starts playing
             }
-            catch{}
+            catch { }
         }
 
         public void Stop()
         {
             if (waveOut != null)
             {
+                // unsubscribe from the PlaybackStopped so when the music ends, it doesn't continue with the next one
                 waveOut.PlaybackStopped -= OnTrackFinished;
                 // stop the playing
                 waveOut.Stop();
@@ -66,9 +67,10 @@ namespace TheMaze.GUI
 
         private void OnTrackFinished(object sender, StoppedEventArgs e)
         {
+            // only 1 song => it is looped
             if (tracks.Count <= 1)
                 Play();
-            else
+            else // more songs => always pick the next in line
             {
                 currentTrackIndex = (currentTrackIndex + 1) % tracks.Count;
                 Play();
