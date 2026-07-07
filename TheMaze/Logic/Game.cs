@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using TheMaze.GUI;
 
 namespace TheMaze.Logic
@@ -26,7 +25,7 @@ namespace TheMaze.Logic
 
         void SpawnEnemies(Settings settings)
         {
-           
+            // spawns as much enemies as needed according to the size of the maze
             int knightCount = (int)(maze.Width * maze.Height * settings.enemyDensityRatio * 0.00015);
             for (int i = 0; i < knightCount; i++)
             {
@@ -38,9 +37,11 @@ namespace TheMaze.Logic
 
         void PlaceEnemy(Enemy enemy)
         {
+            // places the enemies on the map
             int x = random.Next(maze.Width);
             int y = random.Next(maze.Height);
 
+            // if the position is a wall it tries until it founds a non-wall position
             while (maze.IsWall(x, y))
             {
                 x = random.Next(maze.Width);
@@ -58,7 +59,8 @@ namespace TheMaze.Logic
             {
                 enemy.DecideAction(player, enemies);
             }
-            enemies.RemoveAll(e => !e.isAlive);
+
+            enemies.RemoveAll(enemy => !enemy.isAlive);
 
             if (player.FoundExit(maze))
                 IsWon = true;
@@ -72,7 +74,7 @@ namespace TheMaze.Logic
             // Player didn't built up enough 'momentum' to move
             if (!player.CanMove())
                 return;
-              
+
             // MOVEMENT
             if (keys.Contains(Keys.W) || keys.Contains(Keys.Up))
                 player.MoveUp(enemies);
@@ -85,4 +87,3 @@ namespace TheMaze.Logic
         }
     }
 }
-
