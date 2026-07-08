@@ -46,6 +46,30 @@ The default parameters for the game are stored here. Passes the values to the pl
 ### MusicPlayer
 Prepares and plays background music. Has a list containing the musics for each event. Shuffles and plays them on loop.
 
+### SightLogic
+Has a 2D boolean array with the size of `maze.width * maze.height`. In the player's vision radius it calculates which tiles are visible using a modified Bresenham's algorithm and stores them into the visible array.
+
+### Render
+Draws everything onto the bitmap canvas.
+1. The tiles of the maze with the players attack animation
+2. The enemies with their small healthbar over their head
+3. The player with the little health bar over his head
+4. The fog/darkness
+5. The big healthbar in the top-left corner.
+
+### Form1
+* This is responsible for the graphical user interface and input management.
+* The application is divided into 3 different states:
+`GAME`, `MENU`, `SETTINGS`
+**MENU**
+This state shows the the start, settings and exit to desktop buttons
+**GAME**
+In this state the actual game is running
+**SETTINGS**
+This state shows a new menu point with the buttons: `MAP`, `PLAYER` and `ENEMY`.
+After pressing each button a new panel appears with the option to manipulate the game variables.
+
+* The alignement off all buttons and panels are done by individual functions. For each of them it's true that they account for the window size and the quantity of objects to display.
 
 
 
