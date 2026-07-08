@@ -1,3 +1,48 @@
 # Uživatelská dokumentace
 
-*Sem napište, jak se váš program používá: jak ho spustit (můžete zkopírovat to, co je v README a případně rozšířit), jak ho ovládat (např. pokud programujete hru, tak jaké klávesy slouží k čemu), případně formát vstupních souborů, ...*
+## Start the game
+1.  Run the program.
+2.  In  case you are not satisfied with the default game parameters 
+    adjust them in the 'SETTINGS'. 
+3.  Press the 'START' button.
+
+## SETTINGS
+
+Click the 'SETTINGS' button to access three different fields:
+1.  'PLAYER'
+2.  'MAP'
+3.  'ENEMY'
+
+**PLAYER**
+- Attack Radius: how far can the player deal damage
+- Attack Damage: how many health does the enemy lose upon a 
+succesful Attack
+- Movement Slowness: how many frames has to pass for the player to move.
+The higher the value the slower the player.
+- Max Player health: How much health does the player have at the beggining
+of the game.
+- Strong Vision Radius: The radius around the player where he sees really well.
+- Weak Vision Radius: The radius around the player where the darkness starts 
+to overtake.
+
+**MAP**
+- Map Width: the width of the map measured in frames.
+- Map Height: the height of the map measured in frames.
+- Floor Width: how many frames are between two walls, in other words
+how wide is the floor/corridor.
+- Wall Thickness: The width of walls measured in frames.
+- Dark Fog Intensity: The darkness of that part of the maze that falls out of
+the player's vision radius.
+- Light Fog Intensity: The darkness of the part of the maze that falls between 
+the player's strong vision radius and the part which falls out from it's 
+weak vision radius.
+
+**ENEMY**
+- Enemy Slowness: How many frames must pass until the enemy can move.
+The higher the value the slower the enemy.
+- Enemy Damage: The amount of by the player's 
+health is decreased upon a succesful attack.
+- Enemy Vision Radius: If the enemy gets this close to the player
+it starts chasing it.
+- Enemy Density Ratio: The ratio on how many enemies should spawn compared to 
+the size of the maze. Grows linearly.
