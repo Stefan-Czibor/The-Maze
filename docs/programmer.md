@@ -1,6 +1,127 @@
 # Programátorská dokumentace
 
-*Tady vysvětlete hlavní koncepty a strukturu vašeho programu. Pokud je váš program rozdělen do několika souborů, napište, k čemu každý soubor slouží a jakou funkcionalitu (třídy nebo funkce) v něm najdu. Pokud v programu používáte třídy, stručně popište význam těch nejdůležitějších (co mají za úkol).*
+# ČESKÁ VERZE
+
+## Struktura projektu
+
+- **GUI** - Form1.cs
+    - Render.cs
+    - MusicPlayer.cs
+- **Logic** - Enemy.cs
+    - Game.cs
+    - Knight.cs
+    - Map.cs
+    - Player.cs
+    - Pos.cs
+    - Settings.cs
+    - SightLogic.cs
+- Program.cs
+
+## Stručný popis
+
+The Maze je 2D hra vyvinutá v C# WinForms. Hráč musí najít únik z náhodně generovaného bludiště a zároveň bojovat s nepřáteli.
+Hra má konfigurovatelné nastavení, BFS logiku pro nepřátele, viditelnost typu "fog of war" (mlha války) a hudbu na pozadí.
+
+## Přesná specifikace
+
+#### Map
+Generuje bludiště a ukládá ho do dvourozměrného pole celých čísel (integerů). Různá celá čísla reprezentují různé typy dlaždic (tiles). Využívá algoritmus `recursive backtracking DFS` (rekurzivní vyhledávání do hloubky s návratem) kombinovaný s `random direction` (náhodným výběrem směru). Bludiště je rozděleno na velké buňky o velikosti `floorWidth * floorwidth`. Během generování algoritmus vždy skáče mezi buňkami, přesněji řečeno mezi jejich levými horními rohy. Poté vykope celou podlahovou plochu buňky a následně odstraní stěnu mezi těmito 2 buňkami. Sleduje také nejvzdálenější bod od startu, takže cíl je vždy nepředvídatelný.
+* `EnsureProperMapSize()`: přidává/ubírá rozměry mapy, aby bylo zajištěno, že bludiště bude za každou cenu obklopeno stěnami.
+* `IsWall()`: vrací true, pokud je pozice stěnou nebo je mimo hranice.
+
+#### Player
+Ukládá stav hráče, jako je aktuální zdraví, pozice, rychlost pohybu, ... . Rychlost pohybu je vázána na to, kolik snímků (frames) uplynulo od stisknutí "klávesy pro pohyb". Pomocí SightLogic zjišťuje, které dlaždice jsou viditelné.
+* `TakeDamage()`: Snižuje zdraví a volá Die, pokud je zdraví <= 0.
+* `Attack()`: způsobí poškození všem nepřátelům v dosahu útoku.
+* `CanMove()`: vrací true, pokud uplynul dostatek snímků na základě rychlosti.
+* `Move funkce`: posune hráče, pokud pozice není obsazená.
+* `FoundExit()`: vrací true, pokud hráč stojí na dlaždici východu.
+
+#### Enemy
+Základní třída pro všechny druhy nepřátel (nyní pouze pro `Knight`). Rozhoduje o tom, jakou akci má nepřítel provést. Pokud je hráč v jeho rádiusu viditelnosti, začne ho pronásledovat. Pomocí algoritmu BFS najde nejkratší cestu a vrátí se k prvnímu kroku na nejkratší cestě směrem k hráči. To se opakuje, dokud se neocitne v dosahu útoku, tehdy začne útočit. V opačném případě se nepřítel potuluje po bludišti. Pohyb je řešen stejnou metodou jako u hráče. Předtím, než provede pohyb, zkontroluje všechny ostatní nepřátele, zda se nenacházejí na dlaždici, na kterou se chystá vstoupit.
+* `DecideAction()`: na základě hráče a rádiusu viditelnosti: pronásledování nebo potulování.
+* `IsInRadius()`: Kontrola eukleidovské vzdálenosti.
+
+#### Knight
+Odvozená třída od Enemy. Jedná se o konkrétní typ nepřítele. Je schopen útočit na blízko v rádiusu 1 dlaždice.
+
+#### Game
+Koordinuje hru. Rozmísťuje a řídí nepřátele, aktualizuje hráče a rozhoduje o akcích hráče na základě stisknutých kláves. Detekuje také výhru a konec hry (game over). Dále odstraňuje mrtvé nepřátele.
+* `Update()`: aktualizuje hráče, nepřátele a kontroluje výhru/prohru.
+
+#### Settings
+Zde jsou uloženy výchozí parametry hry. Předává hodnoty hráči, bludišti, nepříteli a renderu.
+
+#### MusicPlayer
+Připravuje a přehrává hudbu na pozadí. Obsahuje seznam skladeb pro každou událost. Zamíchá je a přehrává je ve smyčce.
+* `Restart()`: zamíchá skladby a spustí přehrávání od začátku.
+
+#### SightLogic
+Má 2D booleanovské pole o velikosti `maze.width * maze.height`. V rádiusu viditelnosti hráče vypočítá pomocí modifikovaného Bresenhamova algoritmu, které dlaždice jsou viditelné, a uloží je do pole viditelných dlaždic.
+
+#### Render
+Vykresluje vše na plátno bitmapy.
+1. Dlaždice bludiště s animací útoku hráče.
+2. Nepřátele s jejich malým ukazatelem zdraví nad hlavou.
+3. Hráče s malým ukazatelem zdraví nad hlavou.
+4. Mlhu/temnotu.
+5. Velký ukazatel zdraví v levém horním rohu.
+
+#### Form1
+* Odpovídá za grafické uživatelské rozhraní a správu vstupů.
+* Aplikace je rozdělena do 3 různých stavů: `GAME`, `MENU`, `SETTINGS`
+
+**MENU** Tento stav zobrazuje tlačítka pro spuštění, nastavení a ukončení hry na plochu.
+
+**GAME** V tomto stavu běží samotná hra.
+
+**SETTINGS** Tento stav zobrazuje novou položku menu s tlačítky: `MAP`, `PLAYER` a `ENEMY`. Po stisknutí každého tlačítka se objeví nový panel s možností manipulovat s herními proměnnými.
+
+* Zarovnání všech tlačítek a panelů je prováděno samostatnými funkcemi. Pro každou z nich platí, že bere v úvahu velikost okna a množství zobrazovaných objektů.
+* Metoda `GameLoop`: každých 30 ms zpracovává pohyb hráče, aktualizuje hráče a nepřátele, kontroluje situaci výhry/prohry a vykresluje hru.
+* Inicializuje všechny hlavní komponenty hry.
+* Zajišťuje změnu velikosti herního okna.
+* Spravuje hudbu na pozadí.
+
+## Zvolené algoritmy
+
+#### Pronásledování pro nepřítele - BFS
+Bludiště je neohodnocený graf a my potřebujeme nejkratší cestu => BFS je nejlepší volba. Uloží každý jednotlivý krok do pole a na konci se vrátí k nejlepšímu prvnímu kroku směrem k hráči.
+
+#### Backtrack pro generování bludiště - DFS
+Začínáme v levém horním rohu bludiště. Poté zvolíme náhodný směr a posuneme se v tomto směru o množství dlaždic dané hodnotou `jumpSize`. Pokud je nová dlaždice již vykopaná (není to stěna), vrátíme se. V opačném případě vyvrtáme potřebné stěny a pokračujeme výběrem nové buňky, do které skočíme. `Backtracking algoritmus` zajišťuje, že bludiště je vždy řešitelné, protože spojuje novou buňku se starou, ze které jsme přišli.
+
+#### Viditelnost hráče - Bresenhamův algoritmus vykreslování úsečky
+Ke každé dlaždici v rádiusu dohledu hráče "vykreslí" čáru. Pokud čára narazí na stěnu před dosažením dlaždice, pak je tato dlaždice neviditelná.
+
+## Diskuse (Discussion)
+* Pro pohyb spritů jsem mohl použít jiný přístup, kde by rychlost pohybu představovala počet pixelů posunutých v každém snímku. Protože se však hra hraje na relativně malé mřížce, hráč by se kvůli tomu pohyboval z jedné dlaždice na druhou příliš rychle.
+* Mohl jsem mřížku zvětšit stonásobně a hráče i nepřátele racionálně zvětšit, přičemž v takovém případě by se hráč mohl pohybovat i diagonálně. Protože jsou však chodby mezi stěnami tak tenké, není diagonální pohyb potřeba a tato malá mřížka se snadněji udržuje.
+* Funkce OnKeyDown měla zpoždění, když jsem ji chtěl použít přímo k pohybu postavy. Vyřešil jsem to následujícím způsobem: při stisku klávesy jsem klávesu přidal do hashsetu a poté v metodě game.HandleKeyPress() zkontroloval všechny prvky hashsetu a na jejich základě pohnul postavou. Při uvolnění klávesy jsem klávesy z hashsetu smazal.
+* Během generování bludiště musí být na začátku všechno STĚNA (WALL), abychom to mohli vykopat. Na začátku jsem měl funkci, která mřížku zaplnila hodnotou WALL. Vzhledem k tomu, že v C# je int pole standardně inicializováno s nulovými hodnotami, stačilo mi nastavit int WALL = 0.
+* Jak se blížil termín odevzdání, přestal jsem oddělovat třídy Knight a Enemy. Teď je to v pořádku, ale v budoucnu, pokud budu chtít přidat další druhy nepřátel, to budu muset vyřešit.
+
+## Známé chyby (Known bugs)
+- Nepřítel se může zrodit (spawnout) hned vedle startovní pozice.
+- Backtracking algoritmus vynechává některé buňky a někdy kolem okrajů zanechává obrovské kusy stěn.
+- Hudba vítězství a porážky hraje ve smyčce, dokud nezavřeme MessageBox.
+
+## Co nebylo dokončeno
+Z důvodu nedostatku času se mi nepodařilo přidat následující funkce:
+- 2. typ nepřítele, který střílí na dálku.
+- Režim pro dva hráče.
+- Lepší grafiku.
+- Kruskalův nebo Primův algoritmus pro generování bludiště.
+- Mince ke sbírání.
+- Lektvary (Potions).
+- Počítadlo zabitých nepřátel.
+- Sledování času stráveného únikem z bludiště.
+- Více audio prvků (zvuků).
+
+
+
+
+# ORIGINAL ENGLISH VERSION
 
 ## Project Structure
 

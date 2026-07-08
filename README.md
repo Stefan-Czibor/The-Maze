@@ -8,13 +8,13 @@ If the user finds the game too easy/hard he has free will in adjusting many prop
 
 ## Instalace a spuštění
 
-The project is built in ``C#`` using ``WinForms``.
+The project is built in ``C# using WinForms``.
 
 #### Requirements
 * ``.NET 10.0``
 * ``NAudio library``
 
-Pro spuštění přejděte do složky `TheMaze` a spusťte příkaz `dotnet run`.
+Pro spuštění přejděte do složky `TheMaze` a spusťte příkaz `dotnet add package NAudio` a potom `dotnet run`.
 
 ## Dokumentace
 
