@@ -15,5 +15,4 @@ Pro spuštění přejděte do složky `JMENO_PROJEKTU` a spusťte příkaz `dotn
 ## Dokumentace
 
 * [Uživatelská dokumentace](docs/user.md)
-* [Ukázky použití](docs/examples.md)
 * [Programátorská dokumentace](docs/programmer.md)
