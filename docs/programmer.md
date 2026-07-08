@@ -24,32 +24,32 @@ The game has configurable seettings, BFS logic for enemies fog of war visibility
 
 ## Exact Specification
 
-### Map
+#### Map
 Generates the maze and stores it in a two dimensional integer array. Different integers represent different tyle types. It uses a `recursive backtracking DFS` algorithm combined with `random direction` selection. The maze is divided into `floorWidth * floorwidth` large cells. During generation the algorithm always jumps between cells, more specifically their top-left corners. After that it drills out the entire floor area of the cell and then removes their wall between the 2 cells. The `EnsureProperMapSize` adds/substracts to the map dimension to ensure that the maze is surrounded by walls at all cost. It also tracks the furthest point from the start so the goal is always unpredictable.
 
-### Player
+#### Player
 Stores the player's state such as current health, position, movement speed, ... . The movement speed is tied to how many frames has passed since a "movement key" is pressed. Using the SightLogic it figures out which tiles are visible.
 
 
-### Enemy
+#### Enemy
 Base class for all kinds of enemies (now only for the `Knight`). Decides what action should the enemy do. If the player is in it's vision radius it starts chasing. Using the BFS algorithm it finds the shortest path and backtracks the first step in the shortest path towards the player.This repeats until it's in the attack radius, then it starts attacking. Otherwise the enemy wanders around the maze. The movement is solved with the same method just like at the player. Before it would make a move it checks all other enemies if they are on the tile it is about to move onto.
 
-### Knight
+#### Knight
 Derived class of the Enemy. It is a concrete type of enemy. It is capable of melee attack within the radius of 1 tyle.
 
-### Game
+#### Game
 Coordinates the game. Places and directs the enemies, updates the player and decides the player's action based on the pressed keys. Also detects the game win and game over. Furthermore, it removes the dead enemies.
 
-### Settings
+#### Settings
 The default parameters for the game are stored here. Passes the values to the player, maze, enemy and render.
 
-### MusicPlayer
+#### MusicPlayer
 Prepares and plays background music. Has a list containing the musics for each event. Shuffles and plays them on loop.
 
-### SightLogic
+#### SightLogic
 Has a 2D boolean array with the size of `maze.width * maze.height`. In the player's vision radius it calculates which tiles are visible using a modified Bresenham's algorithm and stores them into the visible array.
 
-### Render
+#### Render
 Draws everything onto the bitmap canvas.
 1. The tiles of the maze with the players attack animation
 2. The enemies with their small healthbar over their head
@@ -57,7 +57,7 @@ Draws everything onto the bitmap canvas.
 4. The fog/darkness
 5. The big healthbar in the top-left corner.
 
-### Form1
+#### Form1
 * This is responsible for the graphical user interface and input management.
 * The application is divided into 3 different states: `GAME`, `MENU`, `SETTINGS`
 
@@ -77,11 +77,18 @@ Draws everything onto the bitmap canvas.
 
 ## Choosen Algorithms
 
-### Chase() for Enemy - BFS
+#### Chaseing for Enemy - BFS
 The maze is an unweighted-graph and we need the shortest path => BFS is the best choice. Saves every single step into an array and in the end we backtrack the best first step towards the player.
 
-### Backtrack for maze generation - DFS
+#### Backtrack for maze generation - DFS
 We start from the top left corner of the maze. Then choose a random direction and move in that direction `jumpSize` amount of tiles. If the new tile is already carved out (not a wall) we return. Else we drill out the necessary walls and continue choosing a new cell to jump to. The `backtracking algorithm` ensures that the maze is always solvable because it connects the new cell with the old one where we came from.
+
+#### Player Vision - Bresenham's line algorithm
+To every tile in the player's sight radius "draws" a line. If the line hits a wall before reaching the tile, then it's unvisible.
+
+
+## Discussion
+* 
 
 
 
