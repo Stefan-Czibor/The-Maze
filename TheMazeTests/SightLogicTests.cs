@@ -5,14 +5,8 @@ namespace TheMazeTests;
 [TestClass]
 public class SightLogicTests
 {
-    private Map map;
+    private Map map = new Map(20, 20, 3, 1);
     private int sightRadius = 4;
-
-    [TestInitialize]
-    public void Initialize()
-    {
-        map = new Map(20, 20, 3, 1);
-    }
 
     [TestMethod]
     public void NotVisibleFromFarOfPlayer()

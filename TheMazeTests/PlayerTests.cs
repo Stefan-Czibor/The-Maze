@@ -5,27 +5,8 @@ namespace TheMazeTests;
 [TestClass]
 public class PlayerTests
 {
-    private Map map;
-    private Settings settings;
-
-    [TestInitialize]
-    public void Initialize()
-    {
-        map = new Map(50, 50, 4, 2);
-        settings = new Settings
-        {
-            playerHealth = 100,
-            playerAttackDamage = 25,
-            playerAttackRadius = 2,
-            playerSlowness = 3,
-            playerStrongVisionRadius = 3,
-            playerWeakVisionRadius = 6,
-
-            enemySlowness = 2,
-            enemyDamage = 15,
-            enemyVisionRadius = 5
-        };
-    }
+    private Map map = new Map(20, 20, 2, 2);
+    private Settings settings = new Settings();
 
     [TestMethod]
     public void PlayerInitializedCorrectly()
@@ -59,10 +40,11 @@ public class PlayerTests
     [TestMethod]
     public void PlayerCanMoveWithEnoughMomentum()
     {
-        // slowness = 3
+        // slowness = 2
         Player player = new Player(map, settings);
 
         Assert.IsFalse(player.CanMove());
+        Assert.IsTrue(player.CanMove()); // finally has enough momentum
         Assert.IsFalse(player.CanMove());
         Assert.IsTrue(player.CanMove()); // finally has enough momentum
         Assert.IsFalse(player.CanMove());

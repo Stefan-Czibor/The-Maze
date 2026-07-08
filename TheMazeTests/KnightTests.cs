@@ -11,10 +11,9 @@ public class KnightTests
     [TestInitialize]
     public void Initialize()
     {
-        map = new Map(50, 50, 4, 2);
+        map = new Map(20, 20, 4, 2);
         settings = new Settings
         {
-            enemySlowness = 2,
             enemyDamage = 15,
             enemyVisionRadius = 5
         };
