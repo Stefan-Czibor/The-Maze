@@ -15,4 +15,20 @@
     - Pos.cs
     - Settings.cs
     - SightLogic.cs
-- Program.cs        
+- Program.cs
+
+## Short Description
+
+The Maze is a 2D game developed in C# WinForms. The player must find the exit in the randomly generated maze while fighting enemies.
+The game has configurable seettings, BFS logic for enemies fog of war visibility and background music.
+
+## Exact Specification
+
+### Map
+Generates the maze and stores it in a two dimensional array of type integer. Different integers represent different tyle types. It uses a `backtracking DFS` algorithm combined with `random direction` selection. Divides the matrix into `floorWidth * floorwidth` large cells. When jumping between cells first always goes to the top left corner and then drills out the rest of the cell. After that it drills out the wall between the 2 cells. The `EnsureProperMapSize` adds/substracts to the width/height to ensure that the maze is surrounded by walls at all cost. It also tracks the furthest point from the start so the goal is always unpredictable.
+
+### Player
+Holds the  states of the player such as current health, current position, velocity, ... . The movement speed is tied to how many frames has passed since a "movement key" is pressed. Using the SightLogic it figures out which tiles are visible.
+
+### Enemy
+Base class for all kinds of enemies (now only for the Knight). Decides what action should the enemy do. If the player is in it's vision radius it starts chasin. Using the BFS algorithm finds the shortest path and backtracks the first move in the shortest path towards the player.This repeats until it's in the attack radius, then starts attacking. Otherwise the enemy wanders around the maze. The movement is solved with the same method just like at the player. Before it would make a move it checks all other enemies if they are on the tile it is about to move onto.
