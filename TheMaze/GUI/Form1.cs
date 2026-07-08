@@ -261,7 +261,7 @@ namespace TheMaze
             panelEnemySettings.Visible = false;
         }
 
-        public void UniqueCase(bool start, bool settings, bool exit, bool screen, bool settingsPanel)
+        private void UniqueCase(bool start, bool settings, bool exit, bool screen, bool settingsPanel)
         {
             BStart.Visible = start;
             BSettings.Visible = settings;

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             BSettings = new Button();
             BExit = new Button();
             BBack = new Button();
@@ -593,9 +594,10 @@
             Controls.Add(BSettings);
             Controls.Add(BStart);
             Controls.Add(PBGameScreen);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MinimumSize = new Size(400, 400);
             Name = "Form1";
-            Text = "Form1";
+            Text = "The Maze";
             ((System.ComponentModel.ISupportInitialize)PBGameScreen).EndInit();
             panelSettingsMenu.ResumeLayout(false);
             panelMapSettings.ResumeLayout(false);
