@@ -3,7 +3,7 @@
 ## Start the game
 1.  Run the program.
 2.  In  case you are not satisfied with the default game parameters 
-    adjust them in the 'SETTINGS'. 
+adjust them in the 'SETTINGS'. 
 3.  Press the 'START' button.
 
 ## SETTINGS
@@ -56,4 +56,18 @@ Classic game movement.
 - SPACE:  attack
 - ESC:    escape to main menu
 
+## Gameplay
+- You spawn at the top-left corner of the maze.
+- Your goal is to get out from the maze alive.
+- The end is painted green.
+- Avoid the pink rectangles, they are enemies and they are capable
+of damaging you.
+- Once you are spotted by the enemies they start chasing you, but
+you can escape them by running out of their vision.
+- Talking of vision yours also isn't the best. You see only around yourself.
+- Your health bar is located above your character and on the top left corner.
+Once you run out of help the game is over.
 
+## Music
+There is music playing at all time while your window is open. If it 
+bothers you I recommend decreasing the volume on your computer.
