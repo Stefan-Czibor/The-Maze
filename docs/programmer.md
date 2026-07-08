@@ -25,20 +25,20 @@ The game has configurable seettings, BFS logic for enemies fog of war visibility
 ## Exact Specification
 
 ### Map
-Generates the maze and stores it in a two dimensional array of type integer. Different integers represent different tyle types. It uses a `backtracking DFS` algorithm combined with `random direction` selection. Divides the matrix into `floorWidth * floorwidth` large cells. When jumping between cells first always goes to the top left corner and then drills out the rest of the cell. After that it drills out the wall between the 2 cells. The `EnsureProperMapSize` adds/substracts to the width/height to ensure that the maze is surrounded by walls at all cost. It also tracks the furthest point from the start so the goal is always unpredictable.
+Generates the maze and stores it in a two dimensional integer array. Different integers represent different tyle types. It uses a `recursive backtracking DFS` algorithm combined with `random direction` selection. The maze is divided into `floorWidth * floorwidth` large cells. During generation the algorithm always jumps between cells, more specifically their top-left corners. After that it drills out the entire floor area of the cell and then removes their wall between the 2 cells. The `EnsureProperMapSize` adds/substracts to the map dimension to ensure that the maze is surrounded by walls at all cost. It also tracks the furthest point from the start so the goal is always unpredictable.
 
 ### Player
-Holds the  states of the player such as current health, current position, velocity, ... . The movement speed is tied to how many frames has passed since a "movement key" is pressed. Using the SightLogic it figures out which tiles are visible.
+Stores the player's state such as current health, position, movement speed, ... . The movement speed is tied to how many frames has passed since a "movement key" is pressed. Using the SightLogic it figures out which tiles are visible.
 
 
 ### Enemy
-Base class for all kinds of enemies (now only for the Knight). Decides what action should the enemy do. If the player is in it's vision radius it starts chasin. Using the BFS algorithm finds the shortest path and backtracks the first move in the shortest path towards the player.This repeats until it's in the attack radius, then starts attacking. Otherwise the enemy wanders around the maze. The movement is solved with the same method just like at the player. Before it would make a move it checks all other enemies if they are on the tile it is about to move onto.
+Base class for all kinds of enemies (now only for the `Knight`). Decides what action should the enemy do. If the player is in it's vision radius it starts chasing. Using the BFS algorithm it finds the shortest path and backtracks the first step in the shortest path towards the player.This repeats until it's in the attack radius, then it starts attacking. Otherwise the enemy wanders around the maze. The movement is solved with the same method just like at the player. Before it would make a move it checks all other enemies if they are on the tile it is about to move onto.
 
 ### Knight
 Derived class of the Enemy. It is a concrete type of enemy. It is capable of melee attack within the radius of 1 tyle.
 
 ### Game
-Coordinates the game. Places and directs the enemies, updates the player and decides the player's action based on the pressed keys. Also detects the game win and game over.
+Coordinates the game. Places and directs the enemies, updates the player and decides the player's action based on the pressed keys. Also detects the game win and game over. Furthermore, it removes the dead enemies.
 
 ### Settings
 The default parameters for the game are stored here. Passes the values to the player, maze, enemy and render.
@@ -75,9 +75,13 @@ Draws everything onto the bitmap canvas.
 * Manages the background music
 * Displays win and lose messages for the player.
 
+## Choosen Algorithms
 
+### Chase() for Enemy - BFS
+The maze is an unweighted-graph and we need the shortest path => BFS is the best choice. Saves every single step into an array and in the end we backtrack the best first step towards the player.
 
-
+### Backtrack for maze generation - DFS
+We start from the top left corner of the maze. Then choose a random direction and move in that direction `jumpSize` amount of tiles. If the new tile is already carved out (not a wall) we return. Else we drill out the necessary walls and continue choosing a new cell to jump to. The `backtracking algorithm` ensures that the maze is always solvable because it connects the new cell with the old one where we came from.
 
 
 
