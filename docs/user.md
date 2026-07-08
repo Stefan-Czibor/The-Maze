@@ -46,3 +46,14 @@ health is decreased upon a succesful attack.
 it starts chasing it.
 - Enemy Density Ratio: The ratio on how many enemies should spawn compared to 
 the size of the maze. Grows linearly.
+
+## Movement
+Classic game movement.
+- W or ↑: move up
+- A or ←: move left
+- S or ↓: move down
+- D or →: move left
+- SPACE:  attack
+- ESC:    escape to main menu
+
+
