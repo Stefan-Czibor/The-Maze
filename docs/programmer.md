@@ -4,15 +4,17 @@
 
 ## Project Structure
 
-- GUI   - Form1.cs
-        - Render.cs
-        - MusicPlayer.cs
-- Logic - Enemy.cs
-        - Game.cs
-        - Knight.cs
-        - Map.cs
-        - Player.cs
-        - Pos.cs
-        - Settings.cs
-        - SightLogic.cs
+- **GUI** 
+        * Form1.cs
+        * Render.cs
+        * MusicPlayer.cs
+- **Logic** 
+        * Enemy.cs
+        * Game.cs
+        * Knight.cs
+        * Map.cs
+        * Player.cs
+        * Pos.cs
+        * Settings.cs
+        * SightLogic.cs
 - Program.cs        
