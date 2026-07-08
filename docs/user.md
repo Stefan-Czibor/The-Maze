@@ -3,15 +3,15 @@
 ## Start the game
 1.  Run the program.
 2.  In  case you are not satisfied with the default game parameters 
-adjust them in the 'SETTINGS'. 
-3.  Press the 'START' button.
+adjust them in the `SETTINGS`. 
+3.  Press the `START` button.
 
 ## SETTINGS
 
-Click the 'SETTINGS' button to access three different fields:
-1.  'PLAYER'
-2.  'MAP'
-3.  'ENEMY'
+Click the `SETTINGS` button to access three different fields:
+1.  `PLAYER`
+2.  `MAP`
+3.  `ENEMY`
 
 **PLAYER**
 - Attack Radius: how far can the player deal damage
