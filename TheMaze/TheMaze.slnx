@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../TheMazeTests/TheMazeTests.csproj" Id="c78365e9-d605-4fbf-9fb6-69cd3a70f892" />
   <Project Path="TheMaze.csproj" />
 </Solution>
