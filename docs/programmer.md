@@ -30,5 +30,27 @@ Generates the maze and stores it in a two dimensional array of type integer. Dif
 ### Player
 Holds the  states of the player such as current health, current position, velocity, ... . The movement speed is tied to how many frames has passed since a "movement key" is pressed. Using the SightLogic it figures out which tiles are visible.
 
+
 ### Enemy
 Base class for all kinds of enemies (now only for the Knight). Decides what action should the enemy do. If the player is in it's vision radius it starts chasin. Using the BFS algorithm finds the shortest path and backtracks the first move in the shortest path towards the player.This repeats until it's in the attack radius, then starts attacking. Otherwise the enemy wanders around the maze. The movement is solved with the same method just like at the player. Before it would make a move it checks all other enemies if they are on the tile it is about to move onto.
+
+### Knight
+Derived class of the Enemy. It is a concrete type of enemy. It is capable of melee attack within the radius of 1 tyle.
+
+### Game
+Coordinates the game. Places and directs the enemies, updates the player and decides the player's action based on the pressed keys. Also detects the game win and game over.
+
+### Settings
+The default parameters for the game are stored here. Passes the values to the player, maze, enemy and render.
+
+### MusicPlayer
+Prepares and plays background music. Has a list containing the musics for each event. Shuffles and plays them on loop.
+
+
+
+
+
+
+
+
+
