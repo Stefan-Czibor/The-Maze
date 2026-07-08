@@ -1,10 +1,10 @@
-# Zápočtový program: *název vašeho programu*
-
-*Tento soubor slouží jako šablona. Vhodně ho upravte podle vašeho projektu. Text psaný kurzívou obsahuje instrukce pro vás – před odevzdáním je prosím odstraňte nebo nahraďte vlastním textem.*
+# Zápočtový program: `THE MAZE`
 
 ## Specifikace
 
-*Sem napište stručnou specifikaci vašeho programu – co váš program má dělat (podobně jako jste mi psali do mailu). Stačí zhruba 1–2 odstavce.*
+I made a 2D game where the player’s goal is to find the exit in a randomly generated maze. The maze also features enemies wandering around and when they spot the player they start attacking. The maze is dark, so the player sees only his surroundings.
+
+If the user finds the game too easy/hard he has free will in adjusting many properties of the game such as the size of the maze, enemy spawn ratio, player strength and many other things.
 
 ## *Doporučená struktura projektu*
 
