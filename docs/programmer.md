@@ -88,7 +88,11 @@ To every tile in the player's sight radius "draws" a line. If the line hits a wa
 
 
 ## Discussion
-* 
+* For sprite movement I could have used a different approach where the movement speed represents the number of pixels moved every frame. However, because the game is played on a relatively small grid this would have made the player move too quickly from one tile to another.
+* I could have made the grid 100 times bigger and add and make the players and enemies rationally greater and in that case the player could move diagonally. However, because the corridors between the walls are so thin there is no need for diagonal movement and this small grid is easier to maintain.
+* The function OnKeyDown had a delay when I wanted to use that directly to move my character. I solved it the following way: on the key press I added the key to a hashset then in the game.HandleKeyPress() method I checked all the elements of the hashset and made my character move based on them. On the key release I deleted the keys from the hashset.
+* During the maze generation in the beggining everything has to be WALL so we can drill it out. In the beggining I had a function that fills up the grid with WALL. However, since in C# by default an int array is initialised with 0 values I just added int WALL = 0.
+* As the deadline was getting closer I stopped separating the Knight and Enemy classes. Now it's okay but in the future if I wan't to add more kinds of enemies I have to sort that out.
 
 
 
