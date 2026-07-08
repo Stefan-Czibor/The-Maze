@@ -59,20 +59,19 @@ Draws everything onto the bitmap canvas.
 
 ### Form1
 * This is responsible for the graphical user interface and input management.
-* The application is divided into 3 different states:
-`GAME`, `MENU`, `SETTINGS`
-**MENU**
-This state shows the the start, settings and exit to desktop buttons
-**GAME**
-In this state the actual game is running
-**SETTINGS**
-This state shows a new menu point with the buttons: `MAP`, `PLAYER` and `ENEMY`.
-After pressing each button a new panel appears with the option to manipulate the game variables.
-* The alignement off all buttons and panels are done by individual functions. For each of them it's true that they account for the window size and the quantity of objects to display.
+* The application is divided into 3 different states: `GAME`, `MENU`, `SETTINGS`
+
+**MENU** This state shows the start, settings and exit to desktop buttons
+
+**GAME** In this state the actual game is running
+
+**SETTINGS** This state shows a new menu point with the buttons: `MAP`, `PLAYER` and `ENEMY`. After pressing each button a new panel appears with the option to manipulate the game variables.
+
+* The alignment of all buttons and panels are done by individual functions. For each of them it's true that they account for the window size and the quantity of objects to display.
 * Initializes all major components of the game
 * Handles the keyboard input
 * Runs the main game loop
-* Hanldes the resizing of the game window
+* Handles the resizing of the game window
 * Manages the background music
 * Displays win and lose messages for the player.
 
