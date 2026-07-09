@@ -19,7 +19,7 @@ namespace TheMaze.GUI
             // It's a directory
             else if (Directory.Exists(folderOrFilePath))
             {
-                tracks.AddRange(Directory.GetFiles(folderOrFilePath, "*.wav")); // all wav files ...wildcard
+                tracks.AddRange(Directory.GetFiles(folderOrFilePath, "*.mp3")); // all wav files ...wildcard
                 ShuffleTracks();
             }
         }

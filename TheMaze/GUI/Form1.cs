@@ -59,10 +59,10 @@ namespace TheMaze
 
         private void InitializeAudio()
         {
-            menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.wav");
+            menuMusic = new MusicPlayer("assets/Audio/Music/StartMenuMusic.mp3");
             gameMusic = new MusicPlayer("assets/Audio/Music/InGameMusic/");
-            victoryMusic = new MusicPlayer("assets/Audio/Sounds/Victory.wav");
-            loseMusic = new MusicPlayer("assets/Audio/Music/GameOver.wav");
+            victoryMusic = new MusicPlayer("assets/Audio/Music/Victory.mp3");
+            loseMusic = new MusicPlayer("assets/Audio/Music/GameOver.mp3");
             menuMusic.Play();
         }
 
