@@ -1,7 +1,5 @@
 # The Maze
 
-## Specifikace
-
 A 2D maze game written in C# with Windows Forms. Find the exit of a randomly generated maze while enemies hunt you in the dark.
 If the user finds the game too easy/hard he has free will in adjusting many properties of the game such as the size of the maze, enemy spawn ratio, player strength and many other things.
 
